@@ -831,6 +831,7 @@
         "preview-hx": "preview-hx",
         "rex": "rex",
         "rugit": "rugit",
+        "sidekick-hx": "sidekick-hx",
         "skills": "skills",
         "treefmt-nix": "treefmt-nix_2",
         "yomiyasu": "yomiyasu",
@@ -917,6 +918,22 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sidekick-hx": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795633087,
+        "narHash": "sha256-BXTLLAsGq04fOHVPP7juEOm4qFsFH2zv/li9KaAsNng=",
+        "owner": "sei40kr",
+        "repo": "sidekick.hx",
+        "rev": "8bcc69678148ced9bf129739d24aae202c452b17",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sei40kr",
+        "repo": "sidekick.hx",
         "type": "github"
       }
     },

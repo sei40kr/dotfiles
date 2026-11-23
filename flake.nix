@@ -92,6 +92,11 @@
       flake = false;
     };
 
+    sidekick-hx = {
+      url = "github:sei40kr/sidekick.hx";
+      flake = false;
+    };
+
     lazyvim = {
       url = "github:sei40kr/nix-lazyvim";
       inputs.nixpkgs.follows = "nixpkgs";

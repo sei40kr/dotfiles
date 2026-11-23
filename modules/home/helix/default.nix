@@ -306,6 +306,11 @@ in
     xdg.configFile."helix/helix.scm".text = ''
       (require "preview-hx/preview.scm")
       (provide preview preview-stop)
+      (require "sidekick-hx/sidekick.scm")
+      (provide sidekick-send-file
+               sidekick-send-selection
+               sidekick-attach
+               sidekick-detach)
     '';
     xdg.configFile."helix/init.scm".text = ''
       (require (only-in "helix/keymaps.scm" keymap))
@@ -318,8 +323,20 @@ in
 
       ;; preview.hx, for the lang.markdown extra's Markdown Preview
       (keymap (global) (normal (space (c (p ":preview")))))
+
+      ;; sidekick.hx, for the ai.sidekick extra. sidekick.nvim's toggle, prompt
+      ;; and focus keys have no sidekick.hx command. In normal mode the
+      ;; selection covers the cursor line, so <leader>at sends that line.
+      (keymap (global)
+              (normal (space (a (s ":sidekick-attach")
+                                (d ":sidekick-detach")
+                                (f ":sidekick-send-file")
+                                (t ":sidekick-send-selection"))))
+              (select (space (a (t ":sidekick-send-selection")
+                                (v ":sidekick-send-selection")))))
     '';
     xdg.configFile."helix/auto-reload.scm".source = ./auto-reload.scm;
     xdg.dataFile."steel/cogs/preview-hx".source = inputs.preview-hx;
+    xdg.dataFile."steel/cogs/sidekick-hx".source = inputs.sidekick-hx;
   };
 }
