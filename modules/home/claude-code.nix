@@ -232,6 +232,7 @@ in
         # Commit signing talks to gpg-agent and keyboxd over Unix sockets.
         # Linux seccomp cannot allow sockets by path, so allow them all.
         sandbox.network.allowAllUnixSockets = true;
+        language = "japanese";
         theme = "custom:tokyo-night";
         # Use the classic main-screen renderer so scrollback stays in the
         # terminal.
