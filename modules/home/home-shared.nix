@@ -60,6 +60,7 @@
     inputs.self.homeModules.tinycast
     inputs.self.homeModules.tokyo-night
     inputs.self.homeModules.web
+    inputs.self.homeModules.workmux
     inputs.self.homeModules.zathura
     inputs.self.homeModules.zed
     inputs.self.homeModules.zsh
