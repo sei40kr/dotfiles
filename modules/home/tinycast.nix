@@ -59,6 +59,7 @@ in
 
     targets.darwin.defaults."com.tinycast.app" = {
       "hotkey.togglePalette" = cmdHotkey 49;
+      interfaceSize = "larger";
 
       # Windows-style snap on cmd+arrows.
       windowManagementEnabled = true;
