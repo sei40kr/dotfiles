@@ -89,7 +89,10 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = with pkgs; [ gitflow ];
+    home.packages = with pkgs; [
+      commitlint
+      gitflow
+    ];
 
     programs.git = {
       enable = true;
