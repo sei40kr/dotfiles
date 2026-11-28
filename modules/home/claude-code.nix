@@ -250,11 +250,14 @@ in
       # derivation as an attribute set.
       skills = "${aiCfg._combinedSkillsPath}";
 
-      # Standing version-control rules, written to ~/.claude/CLAUDE.md. The
-      # commit and PR workflows live in the sei40kr/skills plugin; this block
-      # only dispatches to them and states what must hold even when no skill
-      # is running.
+      # Standing rules, written to ~/.claude/CLAUDE.md. The workflows live in
+      # the sei40kr/skills plugin; this block only dispatches to them and
+      # states what must hold even when no skill is running.
       context = ''
+        # Coding
+
+        Load the `sei40kr-skills:code-comments` skill whenever you write or edit code, even when you plan to add no comments.
+
         # Version control
 
         Use `jj` when the repository has a `.jj` directory, even next to `.git`; otherwise `git`.
