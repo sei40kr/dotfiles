@@ -126,6 +126,9 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Not following nixpkgs: its build needs newer Rust and Zig than ours may have.
+    rex-rune.url = "github:shuv1337/rex-rune";
   };
 
   outputs =
