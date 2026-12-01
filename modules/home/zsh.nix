@@ -82,6 +82,10 @@ in
         ignoreSpace = true;
         share = true;
       };
+      zsh-abbr = {
+        enable = true;
+        abbreviations = config.programs.zsh.shellAliases;
+      };
     };
 
     programs.sheldon = {
@@ -147,18 +151,9 @@ in
             local = "${perSystem.zsh-ts-syntax-highlighter.default}/share/zsh/plugins/zsh-ts-syntax-highlighter";
             use = [ "*.plugin.zsh" ];
           };
-          zsh-abbr = {
-            local = "${pkgs.zsh-abbr}/share/zsh/zsh-abbr";
-          };
         };
       };
     };
-
-    xdg.configFile."zsh-abbr/user-abbreviations".text =
-      lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (k: v: "abbr ${k}=${lib.escapeShellArg v}") config.programs.zsh.shellAliases
-      )
-      + "\n";
 
     modules.shell.enable = true;
     modules.shell.atuin.enable = true;
