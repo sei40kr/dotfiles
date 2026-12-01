@@ -87,12 +87,6 @@ in
               };
             };
           };
-          Python = {
-            language_servers = [
-              "basedpyright"
-              "!pyright"
-            ];
-          };
         };
         preview_tabs = {
           enabled = false;
@@ -132,7 +126,6 @@ in
           auto_reveal_entries = false;
         };
         agent = {
-          version = "2";
           default_model = {
             provider = "copilot_chat";
             model = "gpt-4o";
@@ -149,14 +142,11 @@ in
             provider = "copilot_chat";
             model = "gpt-4o";
           };
-          default_view = "text_thread";
         };
         vim = {
           use_smartcase_find = true;
         };
-        features = {
-          edit_prediction_provider = "copilot";
-        };
+        edit_predictions.provider = "copilot";
       };
       userKeymaps = [
         {
@@ -203,7 +193,7 @@ in
           };
         }
         {
-          context = "AgentPanel || GitPanel || ProjectPanel || CollabPanel || OutlinePanel || ChatPanel || (VimControl && vim_mode == normal) || EmptyPane || SharedScreen || MarkdownPreview || KeyContextView || DebugPanel";
+          context = "AgentPanel || GitPanel || ProjectPanel || CollabPanel || OutlinePanel || (VimControl && vim_mode == normal) || EmptyPane || SharedScreen || MarkdownPreview || KeyContextView || DebugPanel";
           bindings = {
             "ctrl-h" = "workspace::ActivatePaneLeft";
             "ctrl-j" = "workspace::ActivatePaneDown";
@@ -379,7 +369,6 @@ in
         }
       ];
       extensions = [
-        "basedpyright"
         "biome"
         "dockerfile"
         "haskell"
@@ -388,12 +377,10 @@ in
         "ruby"
         "sql"
         "tokyo-night"
-        "basher"
         "graphql"
         "html"
         "lua"
         "nu"
-        "ruff"
         "terraform"
         "yaml"
       ];
