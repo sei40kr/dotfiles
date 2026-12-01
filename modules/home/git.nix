@@ -108,14 +108,10 @@ in
           };
         };
         commit.verbose = true;
-        core = {
-          pager = "${pkgs.delta}/bin/delta";
-          whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
-        };
+        core.whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
         difftool.prompt = false;
         fetch.prune = true;
         github.user = "sei40kr";
-        interactive.diffFilter = "${pkgs.delta}/bin/delta --color-only";
         merge.conflictstyle = "diff3";
         rebase.autosquash = true;
         rerere.enabled = true;
@@ -314,6 +310,10 @@ in
       gstu = "${gsta} --include-untracked";
     };
 
+    programs.delta = {
+      enable = true;
+      enableGitIntegration = true;
+    };
     modules.ai.permissions.allowedCommandPrefixes = [
       "git status"
       "git log"
