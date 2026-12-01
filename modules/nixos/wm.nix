@@ -7,7 +7,6 @@
 
 let
   inherit (lib)
-    mdDoc
     mkEnableOption
     mkIf
     mkOption
@@ -33,7 +32,7 @@ let
       width = mkOption {
         type = int;
         example = 1920;
-        description = mdDoc ''
+        description = ''
           The width of the monitor.
         '';
       };
@@ -41,7 +40,7 @@ let
       height = mkOption {
         type = int;
         example = 1080;
-        description = mdDoc ''
+        description = ''
           The height of the monitor.
         '';
       };
@@ -53,7 +52,7 @@ let
       x = mkOption {
         type = int;
         example = 0;
-        description = mdDoc ''
+        description = ''
           The x position of the monitor.
         '';
       };
@@ -61,7 +60,7 @@ let
       y = mkOption {
         type = int;
         example = 0;
-        description = mdDoc ''
+        description = ''
           The y position of the monitor.
         '';
       };
@@ -78,7 +77,7 @@ let
           270
         ];
         default = 0;
-        description = mdDoc ''
+        description = ''
           The degrees to rotate the monitor.
         '';
       };
@@ -86,7 +85,7 @@ let
       flipped = mkOption {
         type = bool;
         default = false;
-        description = mdDoc ''
+        description = ''
           Whether to flip the monitor.
         '';
       };
@@ -96,9 +95,9 @@ let
   monitorType = submodule {
     options = {
       enable =
-        (mkEnableOption (mdDoc ''
+        (mkEnableOption ''
           Whether to enable the monitor.
-        ''))
+        '')
         // {
           default = true;
         };
@@ -110,7 +109,7 @@ let
           width = 1920;
           height = 1080;
         };
-        description = mdDoc ''
+        description = ''
           The resolution of the monitor.
           If not specified, the default resolution of the monitor will be used.
         '';
@@ -120,7 +119,7 @@ let
         type = nullOr int;
         default = null;
         example = 60;
-        description = mdDoc ''
+        description = ''
           The refresh rate of the monitor.
           If not specified, the default refresh rate of the monitor will be used.
         '';
@@ -133,7 +132,7 @@ let
           x = 0;
           y = 0;
         };
-        description = mdDoc ''
+        description = ''
           The position of the monitor.
         '';
       };
@@ -141,7 +140,7 @@ let
       scale = mkOption {
         type = float;
         default = 1.0;
-        description = mdDoc ''
+        description = ''
           The scale of the monitor.
         '';
       };
@@ -150,7 +149,7 @@ let
         type = nullOr str;
         default = null;
         example = "eDP-1";
-        description = mdDoc ''
+        description = ''
           The name of the monitor to mirror,
         '';
       };
@@ -161,7 +160,7 @@ let
           10
         ];
         default = 8;
-        description = mdDoc ''
+        description = ''
           The bit depth of the monitor.
         '';
       };
@@ -169,7 +168,7 @@ let
       vrr = mkOption {
         type = bool;
         default = false;
-        description = mdDoc ''
+        description = ''
           Whether to enable variable refresh rate on the monitor.
         '';
       };
@@ -180,7 +179,7 @@ let
           degrees = 0;
           flipped = false;
         };
-        description = mdDoc ''
+        description = ''
           The rotation of the monitor.
         '';
       };
@@ -213,7 +212,7 @@ in
           };
         };
       };
-      description = mdDoc ''
+      description = ''
         The monitors to configure.
       '';
     };
@@ -222,13 +221,13 @@ in
       inner = mkOption {
         type = int;
         default = 16;
-        description = mdDoc "The size of the inner gaps.";
+        description = "The size of the inner gaps.";
       };
 
       outer = mkOption {
         type = int;
         default = 32;
-        description = mdDoc "The size of the outer gaps. Must be greater than or equal to the inner gaps.";
+        description = "The size of the outer gaps. Must be greater than or equal to the inner gaps.";
       };
     };
 
@@ -236,7 +235,7 @@ in
       delay = mkOption {
         type = int;
         default = 200;
-        description = mdDoc ''
+        description = ''
           The delay in milliseconds before a key starts repeating.
         '';
       };
@@ -244,7 +243,7 @@ in
       interval = mkOption {
         type = int;
         default = 30;
-        description = mdDoc ''
+        description = ''
           The interval in milliseconds between key repeats.
         '';
       };
@@ -254,7 +253,7 @@ in
       titleBar = mkOption {
         type = fontType;
         default = deCfg.defaultFonts.ui;
-        description = mdDoc "The font used for the title bar.";
+        description = "The font used for the title bar.";
       };
     };
   };

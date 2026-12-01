@@ -4,7 +4,6 @@ let
   inherit (inputs.nixpkgs.lib)
     filterAttrs
     mapAttrs'
-    mdDoc
     mkOption
     types
     ;
@@ -24,7 +23,7 @@ in
         package = mkOption {
           type = types.nullOr types.package;
           default = null;
-          description = mdDoc ''
+          description = ''
             The font package to use.
           '';
         };
@@ -32,7 +31,7 @@ in
         name = mkOption {
           type = types.str;
           example = "sans-serif";
-          description = mdDoc ''
+          description = ''
             The font name to use.
           '';
         };
@@ -40,7 +39,7 @@ in
         size = mkOption {
           type = types.int;
           example = 10;
-          description = mdDoc ''
+          description = ''
             The font size in points.
           '';
         };

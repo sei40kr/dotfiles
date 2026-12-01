@@ -10,7 +10,6 @@ let
     attrNames
     genAttrs
     hasAttr
-    mdDoc
     mkOption
     toUpper
     types
@@ -31,14 +30,14 @@ let
       fg = mkOption {
         type = str;
         default = null;
-        description = mdDoc "The color of the status line section foreground";
+        description = "The color of the status line section foreground";
         visible = false;
       };
 
       bg = mkOption {
         type = str;
         default = null;
-        description = mdDoc "The color of the status line section background";
+        description = "The color of the status line section background";
         visible = false;
       };
     };
@@ -52,15 +51,15 @@ let
     options = {
       bat = mkOption {
         type = str;
-        description = mdDoc "bat --list-themes name (e.g. \"TwoDark\")";
+        description = "bat --list-themes name (e.g. \"TwoDark\")";
       };
       doom-emacs = mkOption {
         type = str;
-        description = mdDoc "doom-emacs theme symbol (e.g. \"doom-tokyo-night\")";
+        description = "doom-emacs theme symbol (e.g. \"doom-tokyo-night\")";
       };
       helix = mkOption {
         type = str;
-        description = mdDoc "Helix bundled theme name (e.g. \"tokyonight\")";
+        description = "Helix bundled theme name (e.g. \"tokyonight\")";
       };
     };
   };
@@ -73,21 +72,21 @@ in
         name = "monospace";
         size = 12;
       };
-      description = mdDoc "Font configuration for terminal emulators";
+      description = "Font configuration for terminal emulators";
     };
 
     colorschemes = {
       active = mkOption {
         type = enum [ "tokyo-night" ];
         default = null;
-        description = mdDoc "The name of the active colorscheme";
+        description = "The name of the active colorscheme";
       };
 
       themes = mkOption {
         type = attrsOf colorschemeThemeType;
         default = { };
         internal = true;
-        description = mdDoc ''
+        description = ''
           Per-colorscheme registry of bundled-theme names, keyed by
           colorscheme name. Each entry must populate every field of
           `colorschemeThemeType`; missing fields fail Nix evaluation.
@@ -98,14 +97,14 @@ in
         fg = mkOption {
           type = str;
           default = null;
-          description = mdDoc "The color of the foreground";
+          description = "The color of the foreground";
           visible = false;
         };
 
         bg = mkOption {
           type = str;
           default = null;
-          description = mdDoc "The color of the background";
+          description = "The color of the background";
           visible = false;
         };
 
@@ -113,112 +112,112 @@ in
           black = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the black ansi color";
+            description = "The color of the black ansi color";
             visible = false;
           };
 
           red = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the red ansi color";
+            description = "The color of the red ansi color";
             visible = false;
           };
 
           green = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the green ansi color";
+            description = "The color of the green ansi color";
             visible = false;
           };
 
           yellow = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the yellow ansi color";
+            description = "The color of the yellow ansi color";
             visible = false;
           };
 
           blue = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the blue ansi color";
+            description = "The color of the blue ansi color";
             visible = false;
           };
 
           magenta = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the magenta ansi color";
+            description = "The color of the magenta ansi color";
             visible = false;
           };
 
           cyan = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the cyan ansi color";
+            description = "The color of the cyan ansi color";
             visible = false;
           };
 
           white = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the white ansi color";
+            description = "The color of the white ansi color";
             visible = false;
           };
 
           brightBlack = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright black ansi color";
+            description = "The color of the bright black ansi color";
             visible = false;
           };
 
           brightRed = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright red ansi color";
+            description = "The color of the bright red ansi color";
             visible = false;
           };
 
           brightGreen = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright green ansi color";
+            description = "The color of the bright green ansi color";
             visible = false;
           };
 
           brightYellow = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright yellow ansi color";
+            description = "The color of the bright yellow ansi color";
             visible = false;
           };
 
           brightBlue = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright blue ansi color";
+            description = "The color of the bright blue ansi color";
             visible = false;
           };
 
           brightMagenta = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright magenta ansi color";
+            description = "The color of the bright magenta ansi color";
             visible = false;
           };
 
           brightCyan = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright cyan ansi color";
+            description = "The color of the bright cyan ansi color";
             visible = false;
           };
 
           brightWhite = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the bright white ansi color";
+            description = "The color of the bright white ansi color";
             visible = false;
           };
         };
@@ -227,14 +226,14 @@ in
           fg = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the cursor";
+            description = "The color of the cursor";
             visible = false;
           };
 
           bg = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the cursor background";
+            description = "The color of the cursor background";
             visible = false;
           };
         };
@@ -243,14 +242,14 @@ in
           fg = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the selection foreground";
+            description = "The color of the selection foreground";
             visible = false;
           };
 
           bg = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the selection background";
+            description = "The color of the selection background";
             visible = false;
           };
         };
@@ -259,7 +258,7 @@ in
           default = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the default pane border";
+            description = "The color of the default pane border";
             visible = false;
           };
         };
@@ -268,7 +267,7 @@ in
           bg = mkOption {
             type = str;
             default = null;
-            description = mdDoc "The color of the tab bar background";
+            description = "The color of the tab bar background";
             visible = false;
           };
 
@@ -276,14 +275,14 @@ in
             bg = mkOption {
               type = str;
               default = null;
-              description = mdDoc "The color of the active tab bar background";
+              description = "The color of the active tab bar background";
               visible = false;
             };
 
             fg = mkOption {
               type = str;
               default = null;
-              description = mdDoc "The color of the active tab bar foreground";
+              description = "The color of the active tab bar foreground";
               visible = false;
             };
           };
@@ -292,14 +291,14 @@ in
             bg = mkOption {
               type = str;
               default = null;
-              description = mdDoc "The color of the inactive tab bar background";
+              description = "The color of the inactive tab bar background";
               visible = false;
             };
 
             fg = mkOption {
               type = str;
               default = null;
-              description = mdDoc "The color of the inactive tab bar foreground";
+              description = "The color of the inactive tab bar foreground";
               visible = false;
             };
           };
@@ -321,7 +320,7 @@ in
                 mkOption {
                   type = statusLineSectionType;
                   default = null;
-                  description = mdDoc "The colors of the status line section ${toUpper name}";
+                  description = "The colors of the status line section ${toUpper name}";
                   visible = false;
                 }
               );

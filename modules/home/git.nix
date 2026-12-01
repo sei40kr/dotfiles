@@ -8,7 +8,6 @@
 let
   inherit (lib)
     types
-    mdDoc
     mkIf
     mkOption
     mkEnableOption
@@ -23,7 +22,7 @@ in
       name = mkOption {
         type = types.str;
         default = "Seong Yong-ju";
-        description = mdDoc ''
+        description = ''
           The name of the user.
         '';
       };
@@ -31,7 +30,7 @@ in
       email = mkOption {
         type = types.str;
         default = "sei40kr@gmail.com";
-        description = mdDoc ''
+        description = ''
           The email of the user.
         '';
       };
@@ -45,22 +44,22 @@ in
             condition = mkOption {
               type = types.nullOr types.str;
               default = null;
-              description = mdDoc "Include condition.";
+              description = "Include condition.";
             };
             path = mkOption {
               type = types.either types.str types.path;
-              description = mdDoc "Path to the git config file to include.";
+              description = "Path to the git config file to include.";
             };
             contents = mkOption {
               type = types.attrs;
               default = { };
-              description = mdDoc "Inline git config contents.";
+              description = "Inline git config contents.";
             };
           };
         }
       );
       default = [ ];
-      description = mdDoc ''
+      description = ''
         List of git config files to include.
       '';
     };
@@ -69,7 +68,7 @@ in
       key = mkOption {
         type = types.nullOr types.str;
         default = null;
-        description = mdDoc ''
+        description = ''
           The signing key to use for commits.
         '';
       };
@@ -81,7 +80,7 @@ in
           "x509"
         ];
         default = "openpgp";
-        description = mdDoc ''
+        description = ''
           The signing format to use (gpg, ssh, or x509).
         '';
       };

@@ -8,7 +8,6 @@
 
 let
   inherit (lib)
-    mdDoc
     mkEnableOption
     mkIf
     mkOption
@@ -32,7 +31,7 @@ let
       path = mkOption {
         type = either str path;
         example = "/path/to/background.png";
-        description = mdDoc ''
+        description = ''
           The path to the background image.
         '';
       };
@@ -46,7 +45,7 @@ let
           "repeat"
         ];
         default = "crop";
-        description = mdDoc ''
+        description = ''
           The mode to use for the background image.
         '';
       };
@@ -68,17 +67,17 @@ in
 {
   options.modules.desktop.de = {
     enable =
-      (mkEnableOption (mdDoc ''
+      (mkEnableOption ''
         Set this to true when you want to use a desktop environment.
-      ''))
+      '')
       // {
         visible = false;
       };
 
     wayland =
-      (mkEnableOption (mdDoc ''
+      (mkEnableOption ''
         Set this to true when you want to use a Wayland session.
-      ''))
+      '')
       // {
         default = false;
       };
@@ -91,7 +90,7 @@ in
           name = "Cantarell";
           size = 11;
         };
-        description = mdDoc ''
+        description = ''
           The default font to use for UI elements.
         '';
       };
@@ -103,7 +102,7 @@ in
           name = "Source Code Pro";
           size = 10;
         };
-        description = mdDoc ''
+        description = ''
           The default font to use for fixed width text.
         '';
       };
@@ -115,7 +114,7 @@ in
           name = "Cantarell";
           size = 11;
         };
-        description = mdDoc ''
+        description = ''
           The default font to use for documents.
         '';
       };
@@ -129,7 +128,7 @@ in
           path = "/path/to/background.png";
           mode = "crop";
         };
-        description = mdDoc ''
+        description = ''
           The background image to use.
         '';
       };
@@ -137,7 +136,7 @@ in
       color = mkOption {
         type = str;
         default = "#404040";
-        description = mdDoc ''
+        description = ''
           The background color to use.
         '';
       };

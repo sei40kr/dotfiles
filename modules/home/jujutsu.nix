@@ -8,7 +8,6 @@
 let
   inherit (lib)
     literalExpression
-    mdDoc
     mkEnableOption
     mkIf
     mkOption
@@ -27,7 +26,7 @@ in
         type = types.str;
         default = gitCfg.user.name;
         defaultText = literalExpression "config.modules.shell.git.user.name";
-        description = mdDoc ''
+        description = ''
           The name of the user.
         '';
       };
@@ -36,7 +35,7 @@ in
         type = types.str;
         default = gitCfg.user.email;
         defaultText = literalExpression "config.modules.shell.git.user.email";
-        description = mdDoc ''
+        description = ''
           The email of the user.
         '';
       };
@@ -47,7 +46,7 @@ in
         type = types.nullOr types.str;
         default = gitCfg.signing.key;
         defaultText = literalExpression "config.modules.shell.git.signing.key";
-        description = mdDoc ''
+        description = ''
           The signing key to use for commits.
         '';
       };
@@ -59,7 +58,7 @@ in
         ];
         default = if gitCfg.signing.format == "ssh" then "ssh" else "gpg";
         defaultText = literalExpression ''if config.modules.shell.git.signing.format == "ssh" then "ssh" else "gpg"'';
-        description = mdDoc ''
+        description = ''
           The signing backend to use (gpg or ssh).
         '';
       };
