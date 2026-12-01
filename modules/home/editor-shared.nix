@@ -152,7 +152,7 @@ in
     home.packages =
       with pkgs;
       [
-        anonymousPro
+        anonymous-pro-fonts
         fantasque-sans-mono
         fira-code
         hack-font
