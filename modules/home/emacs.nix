@@ -30,33 +30,6 @@ let
     else
       abort "toEmacsLisp: unsupported type";
 
-  default_el = pkgs.writeTextFile {
-    name = "default.el";
-    text = ''
-      ${optionalString cfg.doom.enable ''
-        (setq doom-font (font-spec
-                :family ${toEmacsLisp editorsCfg.fonts.code.name}
-                :size ${toEmacsLisp editorsCfg.fonts.code.size}.0)
-              doom-variable-pitch-font (font-spec
-                :family ${toEmacsLisp editorsCfg.fonts.ui.name}
-                :size ${toEmacsLisp editorsCfg.fonts.ui.size}.0)
-              doom-theme '${termColorschemesCfg.themes.${termColorschemesCfg.active}.doom-emacs})
-      ''}
-    '';
-    destination = "/share/emacs/site-lisp/default.el";
-  };
-
-  package =
-    if cfg.doom.enable then
-      (pkgs.emacs.pkgs.withPackages (epkgs: [
-        epkgs.melpaPackages.emacsql
-        epkgs.melpaPackages.vterm
-        epkgs.melpaPackages.zmq
-        default_el
-      ]))
-    else
-      pkgs.emacs;
-
   vterm_printf = pkgs.writeTextFile {
     name = "vterm_printf";
     text = ''
@@ -85,8 +58,27 @@ in
   };
 
   config = mkIf cfg.enable {
+    programs.emacs = {
+      enable = true;
+      extraPackages =
+        epkgs:
+        optionals cfg.doom.enable [
+          epkgs.melpaPackages.emacsql
+          epkgs.melpaPackages.vterm
+          epkgs.melpaPackages.zmq
+        ];
+      extraConfig = optionalString cfg.doom.enable ''
+        (setq doom-font (font-spec
+                :family ${toEmacsLisp editorsCfg.fonts.code.name}
+                :size ${toEmacsLisp editorsCfg.fonts.code.size}.0)
+              doom-variable-pitch-font (font-spec
+                :family ${toEmacsLisp editorsCfg.fonts.ui.name}
+                :size ${toEmacsLisp editorsCfg.fonts.ui.size}.0)
+              doom-theme '${termColorschemesCfg.themes.${termColorschemesCfg.active}.doom-emacs})
+      '';
+    };
+
     home.packages = [
-      package
       pkgs.binutils
     ]
     ++ (optionals cfg.doom.enable (
