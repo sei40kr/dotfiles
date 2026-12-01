@@ -72,7 +72,7 @@ in
         user = { inherit (cfg.user) email name; };
         # The default shows only trunk's head; also list its recent history,
         # the commits a new change usually gets squashed into.
-        revsets.log = "present(@) | ancestors(immutable_heads().., 2) | ancestors(trunk(), 10)";
+        revsets.log = "builtin_log() | ancestors(trunk(), 10)";
       }
       // optionalAttrs (cfg.signing.key != null) {
         signing = {
