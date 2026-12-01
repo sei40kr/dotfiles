@@ -25,7 +25,6 @@
     inputs.self.homeModules.haskell
     inputs.self.homeModules.hazkey
     inputs.self.homeModules.helix
-    inputs.self.homeModules.herdr
     inputs.self.homeModules.inkscape
     inputs.self.homeModules.java
     inputs.self.homeModules.javascript
