@@ -19,10 +19,6 @@ let
     # config.nu replaces this hook, so fail loudly if atuin renames it.
     grep -q '^let _atuin_pre_prompt = ' $out
   '';
-
-  zoxide_nu = pkgs.runCommandLocal "zoxide.nu" { buildInputs = [ pkgs.zoxide ]; } ''
-    zoxide init nushell >$out
-  '';
 in
 {
   options.modules.shell.nushell = {
@@ -89,7 +85,6 @@ in
             }
           }
         })
-        source ${zoxide_nu}
       '';
     };
     programs.carapace.enable = true;
