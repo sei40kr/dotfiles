@@ -112,10 +112,6 @@ in
           pager = "${pkgs.delta}/bin/delta";
           whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
         };
-        diff = {
-          compactionHeuristic = true;
-          indentHeuristic = true;
-        };
         difftool.prompt = false;
         fetch.prune = true;
         github.user = "sei40kr";
@@ -298,7 +294,7 @@ in
 
       gignore = "git update-index --assume-unchanged";
       gunignore = "git update-index --no-assume-unchanged";
-      gwch = "git whatchanged -p --abbrev-commit --pretty=medium";
+      gwch = "git log -p --raw --no-merges --abbrev-commit --pretty=medium";
 
       gwt = "git worktree";
       gwta = "git worktree add";
@@ -330,7 +326,6 @@ in
       "git rev-parse"
       "git ls-files"
       "git describe"
-      "git whatchanged"
     ];
   };
 }
