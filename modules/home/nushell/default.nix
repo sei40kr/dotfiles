@@ -31,10 +31,8 @@ in
       enable = true;
       # Zsh loads it before starting Nushell.
       loadSessionVariables = false;
+      settings.show_banner = false;
       extraConfig = ''
-        $env.config = {
-          show_banner: false
-        }
         # Extended key codes tell ctrl+m, ctrl+i and ctrl+[ apart from Enter, Tab and Esc,
         # which share their legacy bytes, so they no longer act as those keys on their own.
         $env.config.keybindings ++= [
