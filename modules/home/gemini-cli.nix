@@ -9,8 +9,6 @@
 
 let
   inherit (lib)
-    flatten
-    mapAttrsToList
     mkEnableOption
     mkIf
     mapAttrs
@@ -32,30 +30,8 @@ let
         commandPrefix = "${cmd} ";
         decision = "deny";
       }) aiCfg.permissions.deniedCommandPrefixes;
-
-      mcpAllowRules = flatten (
-        mapAttrsToList (
-          name: server:
-          map (tool: {
-            toolName = tool;
-            mcpName = name;
-            decision = "allow";
-          }) server.allowedTools
-        ) aiCfg.mcpServers
-      );
-
-      mcpDenyRules = flatten (
-        mapAttrsToList (
-          name: server:
-          map (tool: {
-            toolName = tool;
-            mcpName = name;
-            decision = "deny";
-          }) server.deniedTools
-        ) aiCfg.mcpServers
-      );
     in
-    allowCommandRules ++ denyCommandRules ++ mcpAllowRules ++ mcpDenyRules;
+    allowCommandRules ++ denyCommandRules;
 
   # Claude Code gets these skill repos through its plugin marketplace
   # mechanism instead, so they are wired here rather than into the shared
