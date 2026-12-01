@@ -68,6 +68,7 @@ in
 
   config = mkIf cfg.enable {
     programs.niri.enable = true;
+    xdg.terminal-exec.enable = true;
 
     # TODO: Remove once wayland.windowManager.niri is enabled; it installs xwayland-satellite by default.
     environment.systemPackages = [ pkgs.xwayland-satellite ];

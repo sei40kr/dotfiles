@@ -56,6 +56,8 @@ in
     # NetworkManager, Bluetooth, power-profile switching, and battery for the control center
     recommendedServices.enable = true;
   };
+  # Backs Noctalia's screen_recorder plugin.
+  programs.gpu-screen-recorder.enable = true;
 
   modules.desktop.noctalia-greeter.enable = true;
 

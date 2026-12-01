@@ -121,6 +121,11 @@ in
     # Rex Rune only attaches to a running server, unlike Rex.app, which starts its own.
     services.rex.enable = isLinux;
 
+    xdg.terminal-exec = mkIf isLinux {
+      enable = true;
+      settings.default = [ "dev.shuv.rex-rune.desktop" ];
+    };
+
     # Rex.app reads this key as data, which targets.darwin.defaults can't write.
     home.activation.rexCustomThemes = mkIf isDarwin (
       lib.hm.dag.entryAfter [ "setDarwinDefaults" ] ''

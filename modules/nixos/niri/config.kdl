@@ -9,8 +9,17 @@ binds {
   // mode).
   Mod+Shift+Space hotkey-overlay-title="Command" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/run "; }
 
-  // Window:
-  Mod+Ctrl+Space hotkey-overlay-title="Window" { spawn "noctalia" "msg" "window-switcher"; }
+  // Window — fuzzy-find open windows by title or app id
+  Mod+Ctrl+Space hotkey-overlay-title="Window" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/win "; }
+
+  // File Search:
+  Mod+Alt+Space hotkey-overlay-title="File Search" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/file "; }
+
+  // Terminal:
+  Mod+Return hotkey-overlay-title="Terminal" { spawn "xdg-terminal-exec"; }
+
+  // File Browser:
+  Mod+Shift+n hotkey-overlay-title="File Browser" { spawn-sh "xdg-open ~"; }
 
   // Browser:
   Mod+Shift+Return hotkey-overlay-title="Browser" { spawn "sh" "-c" "$BROWSER"; }
@@ -20,13 +29,31 @@ binds {
 
   /// Navigate:
 
-  // Next Workspace
+  // Next Workspace (niri workspaces are per output, so "on output" is the same)
+  Mod+Alt+Right { focus-workspace-down; }
   Mod+Alt+Down { focus-workspace-down; }
   Mod+Tab { focus-workspace-down; }
+  Mod+Ctrl+Tab { focus-workspace-down; }
+  Mod+Ctrl+l { focus-workspace-down; }
 
   // Previous Workspace
+  Mod+Alt+Left { focus-workspace-up; }
   Mod+Alt+Up { focus-workspace-up; }
   Mod+Shift+Tab { focus-workspace-up; }
+  Mod+Ctrl+Shift+Tab { focus-workspace-up; }
+  Mod+Ctrl+h { focus-workspace-up; }
+
+  // Workspace Back and Forth
+  Mod+Alt+Tab { focus-workspace-previous; }
+
+  // Last Focused Window
+  Mod+Period { focus-window-previous; }
+
+  // Tile/Float Focus Toggle
+  Mod+Shift+t { switch-focus-between-floating-and-tiling; }
+
+  // Next Free Workspace — the lowest empty one; niri always keeps one empty workspace per output.
+  Mod+Grave hotkey-overlay-title="Next Free Workspace" { spawn-sh r#"idx=$(niri msg -j workspaces | jq -er --arg o "$(niri msg -j focused-output | jq -r .name)" '[.[] | select(.output == $o and .active_window_id == null) | .idx] | min') && niri msg action focus-workspace "$idx""#; }
 
   // Relative Window
   Mod+h { focus-column-left; }
@@ -73,6 +100,12 @@ binds {
   // Wifi Settings
   Mod+w hotkey-overlay-title="Wifi Settings" { spawn "noctalia" "msg" "panel-toggle" "control-center" "network"; }
 
+  // Stay Awake
+  Mod+Ctrl+i hotkey-overlay-title="Stay Awake" { spawn "noctalia" "msg" "caffeine-toggle"; }
+
+  // Night Light
+  Mod+Ctrl+n hotkey-overlay-title="Night Light" { spawn "noctalia" "msg" "nightlight-toggle"; }
+
   // Notification Center
   Mod+n hotkey-overlay-title="Notification Center" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
 
@@ -87,16 +120,42 @@ binds {
   Mod+Shift+Right { consume-or-expel-window-right; }
 
   // Move Window to Workspace 1-10
-  Mod+Shift+1 { move-window-to-workspace 1; }
-  Mod+Shift+2 { move-window-to-workspace 2; }
-  Mod+Shift+3 { move-window-to-workspace 3; }
-  Mod+Shift+4 { move-window-to-workspace 4; }
-  Mod+Shift+5 { move-window-to-workspace 5; }
-  Mod+Shift+6 { move-window-to-workspace 6; }
-  Mod+Shift+7 { move-window-to-workspace 7; }
-  Mod+Shift+8 { move-window-to-workspace 8; }
-  Mod+Shift+9 { move-window-to-workspace 9; }
-  Mod+Shift+0 { move-window-to-workspace 10; }
+  Mod+Shift+1 { move-window-to-workspace focus=false 1; }
+  Mod+Shift+2 { move-window-to-workspace focus=false 2; }
+  Mod+Shift+3 { move-window-to-workspace focus=false 3; }
+  Mod+Shift+4 { move-window-to-workspace focus=false 4; }
+  Mod+Shift+5 { move-window-to-workspace focus=false 5; }
+  Mod+Shift+6 { move-window-to-workspace focus=false 6; }
+  Mod+Shift+7 { move-window-to-workspace focus=false 7; }
+  Mod+Shift+8 { move-window-to-workspace focus=false 8; }
+  Mod+Shift+9 { move-window-to-workspace focus=false 9; }
+  Mod+Shift+0 { move-window-to-workspace focus=false 10; }
+
+  // Carry Window to Workspace 1-10
+  Mod+Alt+1 { move-window-to-workspace 1; }
+  Mod+Alt+2 { move-window-to-workspace 2; }
+  Mod+Alt+3 { move-window-to-workspace 3; }
+  Mod+Alt+4 { move-window-to-workspace 4; }
+  Mod+Alt+5 { move-window-to-workspace 5; }
+  Mod+Alt+6 { move-window-to-workspace 6; }
+  Mod+Alt+7 { move-window-to-workspace 7; }
+  Mod+Alt+8 { move-window-to-workspace 8; }
+  Mod+Alt+9 { move-window-to-workspace 9; }
+  Mod+Alt+0 { move-window-to-workspace 10; }
+
+  // Move or Carry Window to Next Free Workspace
+  Mod+Shift+Grave hotkey-overlay-title="Move to Next Free Workspace" { spawn-sh r#"idx=$(niri msg -j workspaces | jq -er --arg o "$(niri msg -j focused-output | jq -r .name)" '[.[] | select(.output == $o and .active_window_id == null) | .idx] | min') && niri msg action move-window-to-workspace --focus false "$idx""#; }
+  Mod+Alt+Grave hotkey-overlay-title="Carry to Next Free Workspace" { spawn-sh r#"idx=$(niri msg -j workspaces | jq -er --arg o "$(niri msg -j focused-output | jq -r .name)" '[.[] | select(.output == $o and .active_window_id == null) | .idx] | min') && niri msg action move-window-to-workspace "$idx""#; }
+
+  // Containing Workspace
+  Mod+Ctrl+Shift+h { move-workspace-to-monitor-left; }
+  Mod+Ctrl+Shift+j { move-workspace-to-monitor-down; }
+  Mod+Ctrl+Shift+k { move-workspace-to-monitor-up; }
+  Mod+Ctrl+Shift+l { move-workspace-to-monitor-right; }
+  Mod+Ctrl+Shift+Left { move-workspace-to-monitor-left; }
+  Mod+Ctrl+Shift+Down { move-workspace-to-monitor-down; }
+  Mod+Ctrl+Shift+Up { move-workspace-to-monitor-up; }
+  Mod+Ctrl+Shift+Right { move-workspace-to-monitor-right; }
 
   // Window Floating Toggle
   Mod+Shift+f { toggle-window-floating; }
@@ -121,20 +180,32 @@ binds {
   // Sleep — lock then suspend
   Mod+Shift+s hotkey-overlay-title="Sleep" allow-when-locked=true { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
 
+  // Reboot / Power Down — open the session menu to confirm
+  Mod+Shift+b hotkey-overlay-title="Reboot" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+  Mod+Shift+p hotkey-overlay-title="Power Down" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+
   // Exit App
   Mod+Shift+q { close-window; }
 
-  // Window Snapshot — pick the window with the mouse
-  // niri has no built-in window picker for screenshots; `pick-window` returns
-  // the clicked window and `screenshot-window --id` captures it. jq -e exits
-  // non-zero when the pick is cancelled, so nothing is captured then.
-  Mod+Print hotkey-overlay-title="Window Snapshot" { spawn-sh r#"id=$(niri msg --json pick-window | jq -er .id) && niri msg action screenshot-window --id "$id""#; }
+  // Terminate App
+  Mod+Alt+q hotkey-overlay-title="Terminate App" { spawn-sh r#"pid=$(niri msg -j focused-window | jq -er .pid) && kill -9 "$pid""#; }
+
+  // Window Snapshot — focused window to the clipboard
+  Mod+Print hotkey-overlay-title="Window Snapshot" { screenshot-window write-to-disk=false; }
 
   // Screenshot — interactive region selection
   Mod+Shift+Print hotkey-overlay-title="Screenshot" { spawn "noctalia" "msg" "screenshot-region"; }
 
-  // Capture Screen
-  Mod+Ctrl+Shift+Print hotkey-overlay-title="Capture Screen" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+  // Capture Screen / Area — save without copying
+  Print hotkey-overlay-title="Capture Screen" { spawn "noctalia" "msg" "screenshot-fullscreen" "--no-copy-to-clipboard"; }
+  Shift+Print hotkey-overlay-title="Capture Area" { spawn "noctalia" "msg" "screenshot-region" "--no-copy-to-clipboard"; }
+
+  // Capture All Screens — save without copying
+  Mod+Ctrl+Shift+Print hotkey-overlay-title="Capture All Screens" { spawn "noctalia" "msg" "screenshot-fullscreen" "--no-copy-to-clipboard" "all"; }
+
+  // Record Screen / Area — the same key stops a running recording
+  Mod+Alt+r hotkey-overlay-title="Record Screen" { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "toggle"; }
+  Mod+Alt+Shift+r hotkey-overlay-title="Record Screen Area" { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "start" "region"; }
 
   /// Media (routed through noctalia for on-screen display):
 
@@ -142,6 +213,9 @@ binds {
   XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
   XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
   XF86AudioMute allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+  Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up" "2"; }
+  Shift+XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down" "2"; }
+  XF86AudioMicMute allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
 
   // Brightness
   XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
@@ -149,7 +223,8 @@ binds {
 
   // Player
   XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
-  XF86AudioPause allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+  XF86AudioPause allow-when-locked=true { spawn "noctalia" "msg" "media" "pause"; }
+  XF86AudioStop allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
   XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
   XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
 }

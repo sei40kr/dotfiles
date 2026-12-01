@@ -98,7 +98,10 @@ in
         plugins.enabled = [
           "thepunkoff/pomodoro"
           "andrewdems/vpn-manager"
+          # Record Screen / Record Screen Area
+          "noctalia/screen_recorder"
         ];
+        plugin_settings."noctalia/screen_recorder".video_source = "focused";
         # Global UI scale (0.5–2.5); v5's defaults render smaller than v4 did.
         accessibility.ui_scale = 1.2;
         shell = {
@@ -111,14 +114,24 @@ in
           clipboard_enabled = true;
           # Same folder niri's built-in screenshot action used.
           screenshot.directory = "~/Pictures/Screenshots";
-          # Freeform command runner for the Mod+Shift+Space keybind (see
-          # modules/nixos/niri/config.kdl); v5 has no built-in launcher
-          # command mode.
-          launcher.dmenu.entry.run = {
-            label = "Run";
-            prefix = "/run";
-            freeform = true;
-            exec = "{query}";
+          launcher = {
+            layout = "simple";
+            categories = false;
+            dmenu.entry = {
+              run = {
+                label = "Run";
+                prefix = "run";
+                freeform = true;
+                exec = "{query}";
+              };
+              file = {
+                label = "Files";
+                prefix = "file";
+                glyph = "file";
+                command = "${lib.getExe pkgs.fd} --type f . \"$HOME\"";
+                exec = "xdg-open \"{selection}\"";
+              };
+            };
           };
         };
         location.auto_locate = true;
