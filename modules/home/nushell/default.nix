@@ -16,8 +16,9 @@ let
 
     atuin init nu >$out
 
-    # config.nu replaces this hook, so fail loudly if atuin renames it.
+    # config.nu replaces this hook and calls this helper, so fail loudly if atuin renames them.
     grep -q '^let _atuin_pre_prompt = ' $out
+    grep -q '^def _atuin_mark_output_end ' $out
   '';
 in
 {
@@ -79,8 +80,10 @@ in
           default []
           | where {|hook| $hook != $_atuin_pre_prompt }
           | append {||
+            let last_exit = $env.LAST_EXIT_CODE
             if "ATUIN_HISTORY_ID" in $env {
-              ^sh -c 'ATUIN_LOG=error atuin history end --exit="$1" -- "$2" >/dev/null 2>&1 &' sh $env.LAST_EXIT_CODE $env.ATUIN_HISTORY_ID
+              _atuin_mark_output_end $last_exit
+              ^sh -c 'atuin history end --hook --exit="$1" -- "$2" >/dev/null 2>&1 &' sh $last_exit $env.ATUIN_HISTORY_ID
               hide-env ATUIN_HISTORY_ID
             }
           }
