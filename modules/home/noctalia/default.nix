@@ -181,6 +181,7 @@ in
           timeout = 660;
           action = "lock";
         };
+        lockscreen.transition = [ ];
       };
     };
 
