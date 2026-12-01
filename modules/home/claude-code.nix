@@ -139,6 +139,8 @@ in
     programs.claude-code = {
       enable = true;
       package = perSystem.llm-agents-nix.claude-code;
+      # Claude Code writes TUI setting changes back to settings.json, so it must stay writable.
+      mutableSettings = true;
       settings = {
         autoMemoryEnabled = false;
         # Drop Claude Code's built-in commit/PR workflow instructions from the
@@ -205,7 +207,9 @@ in
             (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.allowedCommandPrefixes)
             ++ (map (domain: "WebFetch(domain:${domain})") aiCfg.permissions.allowedFetchDomains)
             ++ (flatten (
-              mapAttrsToList (name: server: map (tool: "mcp__${name}__${tool}") server.allowedTools) mcpCfg
+              mapAttrsToList (
+                name: server: map (tool: "mcp__plugin_hm_${name}__${tool}") server.allowedTools
+              ) mcpCfg
             ))
             ++ [
               # A commit is a reversible, safe operation.
@@ -219,7 +223,9 @@ in
           deny =
             (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.deniedCommandPrefixes)
             ++ (flatten (
-              mapAttrsToList (name: server: map (tool: "mcp__${name}__${tool}") server.deniedTools) mcpCfg
+              mapAttrsToList (
+                name: server: map (tool: "mcp__plugin_hm_${name}__${tool}") server.deniedTools
+              ) mcpCfg
             ))
             ++ [
               # Claude Code tends to reach for `git add .` / `git add -A` and
@@ -275,39 +281,9 @@ in
       '';
     };
 
-    # Enable remote control by overriding the wrapper's telemetry-disabling env vars
-    home.sessionVariables = {
-      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "";
-      DISABLE_NON_ESSENTIAL_MODEL_CALLS = "";
-      DISABLE_TELEMETRY = "";
-    };
+    # Enable remote control by overriding the wrapper's telemetry-disabling env var
+    home.sessionVariables.DISABLE_NON_ESSENTIAL_MODEL_CALLS = "";
 
-    # Claude Code writes TUI setting changes back to settings.json, which fails
-    # on a read-only store symlink. Install a writable copy instead, merging
-    # the Nix settings over the existing file so TUI-only keys survive.
-    # shortcut: keys dropped from Nix stay in the file, delete them by hand.
-    # TODO: Replace this with `programs.claude-code.mutableSettings = true` on
-    # the next home-manager update (nix-community/home-manager#10031).
-    home.file."${config.programs.claude-code.configDir}/settings.json".enable = false;
-
-    home.activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
-      let
-        settingsFile = config.home.file."${config.programs.claude-code.configDir}/settings.json";
-        target = "${config.programs.claude-code.configDir}/settings.json";
-      in
-      ''
-        current='{}'
-        if [[ -f ${target} ]]; then
-          current=$(cat ${target})
-        fi
-        merged=$(echo "$current" | ${getExe pkgs.jq} -s '.[0] * .[1]' - ${settingsFile.source})
-        run rm -f ${target}
-        run mkdir -p ${dirOf target}
-        if [[ ! -v DRY_RUN ]]; then
-          echo "$merged" > ${target}
-        fi
-      ''
-    );
     home.activation.claudeCodeDoctor = lib.hm.dag.entryAfter [ "claudeCodeSettings" ] ''
       invalid=$(cd ~ && ${config.programs.claude-code.finalPackage}/bin/claude doctor </dev/null 2>&1 \
         | ${pkgs.gawk}/bin/awk '/^Invalid settings$/ { p = 1 } p && /^$/ { exit } p') || true
