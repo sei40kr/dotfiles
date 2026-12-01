@@ -112,8 +112,6 @@ let
         "a"
         "C"
         "D"
-        "e"
-        "E"
         "F"
         "G"
         "h"
@@ -147,6 +145,8 @@ let
       H = "goto_previous_buffer";
       L = "goto_next_buffer";
       K = "hover";
+      # flash.nvim
+      s = "goto_word";
       "C-h" = "jump_view_left";
       "C-j" = "jump_view_down";
       "C-k" = "jump_view_up";
@@ -155,11 +155,15 @@ let
       "C-w" = windowBindings;
       "[" = {
         b = "goto_previous_buffer";
+        c = "goto_prev_class";
         h = "goto_prev_change";
+        H = "goto_first_change";
       };
       "]" = {
         b = "goto_next_buffer";
+        c = "goto_next_class";
         h = "goto_next_change";
+        H = "goto_last_change";
       };
       g = {
         I = "goto_implementation";
@@ -185,6 +189,8 @@ let
         "`" = "goto_last_accessed_file";
         minus = "hsplit";
         "|" = "vsplit";
+        e = "file_explorer";
+        E = "file_explorer_in_current_directory";
         b = {
           b = "goto_last_accessed_file";
           d = ":buffer-close";
@@ -209,11 +215,16 @@ let
         };
         f = {
           b = "buffer_picker";
+          e = "file_explorer";
+          E = "file_explorer_in_current_directory";
           f = "file_picker";
           F = "file_picker_in_current_directory";
           n = ":new";
         };
-        g.s = "changed_file_picker";
+        g = {
+          s = "changed_file_picker";
+          h.r = ":reset-diff-change";
+        };
         q.q = ":quit-all";
         s = {
           C = "command_palette";
@@ -222,11 +233,15 @@ let
           g = "global_search";
           j = "jumplist_picker";
           R = "last_picker";
-          s = "symbol_picker";
-          S = "workspace_symbol_picker";
+          s = "lsp_or_syntax_symbol_picker";
+          S = "lsp_or_syntax_workspace_symbol_picker";
         };
         u = {
+          d = ":toggle end-of-line-diagnostics hint disable";
           f = ":toggle auto-format";
+          g = ":toggle indent-guides.render";
+          i = ":tree-sitter-highlight-name";
+          I = ":tree-sitter-subtree";
           h = ":toggle lsp.display-inlay-hints";
           L = ":toggle line-number relative absolute";
           w = ":toggle soft-wrap.enable";
@@ -234,9 +249,15 @@ let
         w = windowBindings // {
           d = "wclose";
         };
+        x = {
+          x = "workspace_diagnostics_picker";
+          X = "diagnostics_picker";
+        };
       };
     };
     select = {
+      # flash.nvim
+      s = "goto_word";
       g = {
         c = "toggle_comments";
         # mini.surround
@@ -246,7 +267,10 @@ let
           r = "surround_replace";
         };
       };
-      space.c.f = "format_selections";
+      space = {
+        c.f = "format_selections";
+        g.h.r = ":reset-diff-change";
+      };
     };
     insert = {
       j.k = "normal_mode";
@@ -297,6 +321,7 @@ in
             select = "block";
           };
           kitty-keyboard-protocol = "disabled";
+          bufferline = "multiple";
           lsp.display-inlay-hints = true;
           # LazyVim: diagnostics as virtual text at the end of every line
           end-of-line-diagnostics = "hint";
@@ -323,6 +348,8 @@ in
     xdg.configFile."helix/helix.scm".text = ''
       (require "preview-hx/preview.scm")
       (provide preview preview-stop)
+      (require "rename-file.scm")
+      (provide rename-file)
       (require "sidekick-hx/sidekick.scm")
       (provide sidekick-send-file
                sidekick-send-selection
@@ -341,6 +368,8 @@ in
       ;; preview.hx, for the lang.markdown extra's Markdown Preview
       (keymap (global) (normal (space (c (p ":preview")))))
 
+      (keymap (global) (normal (space (c (R ":rename-file")))))
+
       ;; sidekick.hx, for the ai.sidekick extra. sidekick.nvim's toggle, prompt
       ;; and focus keys have no sidekick.hx command. In normal mode the
       ;; selection covers the cursor line, so <leader>at sends that line.
@@ -353,6 +382,7 @@ in
                                 (v ":sidekick-send-selection")))))
     '';
     xdg.configFile."helix/auto-reload.scm".source = ./auto-reload.scm;
+    xdg.configFile."helix/rename-file.scm".source = ./rename-file.scm;
     xdg.dataFile."steel/cogs/preview-hx".source = inputs.preview-hx;
     xdg.dataFile."steel/cogs/sidekick-hx".source = inputs.sidekick-hx;
   };
