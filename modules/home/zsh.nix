@@ -166,7 +166,6 @@ in
       enable = true;
       nix-direnv.enable = true;
     };
-    # TODO: Disable \\ec
     programs.fzf = {
       enable = true;
       defaultCommand = "${pkgs.fd}/bin/fd -HL -t f -E .git";
@@ -179,7 +178,7 @@ in
         command = "${pkgs.fd}/bin/fd -HL -t f -E .git";
         options = [ "--preview='${pkgs.bat}/bin/bat -pp --color=always {}'" ];
       };
-      changeDirWidget.options = [ "--preview='${pkgs.eza}/bin/eza -la {}'" ];
+      changeDirWidget.command = "";
     };
     programs.navi.enable = true;
     modules.shell.starship.enable = true;
