@@ -212,7 +212,7 @@ window-rule {
 
 window-rule {
   match app-id="org.zealdocs.zeal"
-  match app-id="herdr-app"
+  match app-id="dev.shuv.rex-rune"
 
   open-on-workspace "code"
 }
