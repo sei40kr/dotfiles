@@ -2,7 +2,6 @@
   config,
   lib,
   osConfig,
-  perSystem,
   pkgs,
   ...
 }:
@@ -16,8 +15,6 @@ let
   bgImage = attrByPath [ "background" "image" ] null deCfg;
   bgColor = attrByPath [ "background" "color" ] "#000000" deCfg;
 
-  messageSound = "${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
-
   niriEnabled = attrByPath [ "modules" "desktop" "wm" "niri" "enable" ] false osConfig;
 in
 {
@@ -28,7 +25,7 @@ in
   config = mkIf cfg.enable {
     programs.noctalia = {
       enable = true;
-      package = perSystem.noctalia.default;
+      systemd.enable = true;
       settings = {
         bar = {
           order = [
@@ -141,12 +138,7 @@ in
               transition = [ "fade" ];
             };
         dock.enabled = false;
-        audio = {
-          enable_sounds = true;
-          # v5 has a single notification sound; the v4 per-urgency files are
-          # gone.
-          notification_sound = messageSound;
-        };
+        audio.enable_sounds = true;
         theme = {
           mode = "dark";
           source = "builtin";
@@ -217,7 +209,6 @@ in
 
     xdg.configFile."niri/config.kdl".text = mkIf niriEnabled ''
       include "/etc/niri/config.kdl"
-      spawn-at-startup "noctalia"
 
       environment {
           QT_QPA_PLATFORMTHEME "qt6ct"

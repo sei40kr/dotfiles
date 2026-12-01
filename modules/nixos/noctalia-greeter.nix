@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   ...
 }:
@@ -26,14 +25,12 @@ let
   enabledMonitorNames = attrNames enabledMonitors;
 in
 {
-  imports = [ inputs.noctalia-greeter.nixosModules.default ];
-
   options.modules.desktop.noctalia-greeter = {
     enable = mkEnableOption "Noctalia Greeter";
   };
 
   config = mkIf cfg.enable {
-    programs.noctalia-greeter = {
+    services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {
         session.default = mkIf wmCfg.niri.enable "Niri";
