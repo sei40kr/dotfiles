@@ -20,7 +20,7 @@ bind(",", "client.tab.rename")
 bind("shift+7", "client.tab.close") -- &
 bind("x", "close_block")
 bind("z", "pane.zoom")
-bind("[", "pane.copy_mode.enter")
+bind("[", "@copyMode@")
 bind("]", "pane.paste")
 bind("shift+;", "client.palette.toggle") -- :
 bind("s", "session.switch")
@@ -66,7 +66,7 @@ bind("shift+,", "client.tab.move.backward") -- <
 bind("shift+.", "client.tab.move.forward") -- >
 
 -- workmux's agent dashboard: agents by status, to jump to one.
-bind("ctrl+s", "client.sidebar.activity.toggle")
+bind("ctrl+s", "@activity@")
 
 -- Repository picker: open a ghq repository or the dotfiles as a session,
 -- or go to the session already open on it.

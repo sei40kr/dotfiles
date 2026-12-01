@@ -87,6 +87,9 @@ in
       package = perSystem.self.rex;
       config = pkgs.replaceVars ./init.lua {
         bfs = getExe pkgs.bfs;
+        # Client actions Rex Rune names differently from Rex.app.
+        copyMode = if isDarwin then "pane.copy_mode.enter" else "pane.copy_mode";
+        activity = if isDarwin then "client.sidebar.activity.toggle" else "client.activity";
       };
       # The guard lives in ~/.ssh/config, which only home-manager's ssh module
       # writes; without it Rex falls back to a TERM that remotes know.
