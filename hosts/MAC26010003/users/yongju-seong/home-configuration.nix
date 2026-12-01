@@ -97,10 +97,6 @@
       { inherit (config.age.secrets.work-git) path; }
     ];
   };
-  programs.difftastic = {
-    enable = true;
-    git.enable = true;
-  };
 
   modules.shell.jujutsu.enable = true;
   modules.shell.nushell.enable = true;
