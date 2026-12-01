@@ -28,7 +28,6 @@
   modules.desktop.apps.luciole.enable = true;
   modules.desktop.apps.noctalia.enable = true;
 
-
   modules.dev.lang.cc.enable = true;
   modules.dev.lang.go.enable = true;
   modules.dev.lang.java.enable = true;

@@ -22,7 +22,7 @@ in
         clang-tools
         cpplint
       ]
-      ++ (optionals pkgs.stdenv.isLinux [
+      ++ (optionals pkgs.stdenv.hostPlatform.isLinux [
         gcc
         gdb
         llvm

@@ -22,5 +22,7 @@ in
         store_failed = false;
       };
     };
+
+    programs.fzf.historyWidget.command = "";
   };
 }

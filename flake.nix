@@ -2,7 +2,7 @@
   description = "NixOS configuration with blueprint";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=release-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
 
     # Blueprint framework for automatic module detection
@@ -10,7 +10,7 @@
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,12 +23,12 @@
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  inputs,
   osConfig,
   perSystem,
   pkgs,
@@ -22,8 +21,6 @@ let
   niriEnabled = attrByPath [ "modules" "desktop" "wm" "niri" "enable" ] false osConfig;
 in
 {
-  imports = [ inputs.noctalia.homeModules.default ];
-
   options.modules.desktop.apps.noctalia = {
     enable = mkEnableOption "Noctalia Shell";
   };

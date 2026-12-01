@@ -32,6 +32,8 @@ in
   config = mkIf cfg.enable {
     programs.nushell = {
       enable = true;
+      # Zsh loads it before starting Nushell.
+      loadSessionVariables = false;
       extraConfig = ''
         $env.config = {
           show_banner: false

@@ -267,7 +267,24 @@ in
     programs.helix = {
       enable = true;
       # The fork's flake leaves the plugin system off
-      package = perSystem.helix.default.overrideAttrs { cargoBuildFeatures = [ "steel" ]; };
+      package =
+        (perSystem.helix.default.override {
+          grammarOverlays = [
+            (_: prev: {
+              # TODO: Drop once the pinned Perl grammar includes
+              # https://github.com/tree-sitter-perl/tree-sitter-perl/pull/220; its bsearch.c
+              # collides with glibc 2.44's bsearch macro.
+              perl = prev.perl.overrideAttrs {
+                postPatch = ''
+                  rm src/bsearch.c
+                  substituteInPlace src/tsp_unicode.h \
+                    --replace-fail '#include "bsearch.c"' ""
+                '';
+              };
+            })
+          ];
+        }).overrideAttrs
+          { cargoBuildFeatures = [ "steel" ]; };
       settings = {
         theme = termColorschemesCfg.themes.${termColorschemesCfg.active}.helix;
         editor = {

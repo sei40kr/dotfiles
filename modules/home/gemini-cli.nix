@@ -81,7 +81,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    programs.gemini-cli = {
+    programs.antigravity-cli = {
       enable = true;
       package = perSystem.llm-agents-nix.gemini-cli;
       settings = {

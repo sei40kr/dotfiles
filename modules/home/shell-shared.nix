@@ -25,8 +25,8 @@ in
       hexyl
       htop
       jaq
-      (mkIf pkgs.stdenv.isLinux lurk)
-      (mkIf pkgs.stdenv.isLinux netscanner)
+      (mkIf pkgs.stdenv.hostPlatform.isLinux lurk)
+      (mkIf pkgs.stdenv.hostPlatform.isLinux netscanner)
       pik
       prettyping
       procs
@@ -38,7 +38,7 @@ in
       xcp
     ];
 
-    services.lorri.enable = mkIf pkgs.stdenv.isLinux true;
+    services.lorri.enable = mkIf pkgs.stdenv.hostPlatform.isLinux true;
 
     home.shellAliases = {
       u = "cd ..";

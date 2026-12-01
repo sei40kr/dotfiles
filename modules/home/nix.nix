@@ -20,12 +20,12 @@ in
       nix-melt
       nurl
       nixfmt
-      (mkIf pkgs.stdenv.isLinux mcp-nixos)
+      (mkIf pkgs.stdenv.hostPlatform.isLinux mcp-nixos)
       nil
       statix
     ];
 
-    modules.ai.mcpServers = mkIf pkgs.stdenv.isLinux {
+    modules.ai.mcpServers = mkIf pkgs.stdenv.hostPlatform.isLinux {
       nixos = rec {
         transport = "stdio";
         package = pkgs.mcp-nixos;

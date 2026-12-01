@@ -17,7 +17,10 @@ in
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       litecli
-      mycli
+      # TODO: Drop once nixpkgs relaxes mycli's pycryptodomex~=3.23.0 pin against its 3.24.1.
+      (mycli.overridePythonAttrs (old: {
+        pythonRelaxDeps = old.pythonRelaxDeps ++ [ "pycryptodomex" ];
+      }))
       pgcli
     ];
 

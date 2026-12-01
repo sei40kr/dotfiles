@@ -166,7 +166,7 @@ in
       enable = true;
       nix-direnv.enable = true;
     };
-    # TODO: Disable ^R and \\ec
+    # TODO: Disable \\ec
     programs.fzf = {
       enable = true;
       defaultCommand = "${pkgs.fd}/bin/fd -HL -t f -E .git";
@@ -175,9 +175,11 @@ in
         "--reverse"
         "--info=inline"
       ];
-      fileWidgetCommand = "${pkgs.fd}/bin/fd -HL -t f -E .git";
-      fileWidgetOptions = [ "--preview='${pkgs.bat}/bin/bat -pp --color=always {}'" ];
-      changeDirWidgetOptions = [ "--preview='${pkgs.eza}/bin/eza -la {}'" ];
+      fileWidget = {
+        command = "${pkgs.fd}/bin/fd -HL -t f -E .git";
+        options = [ "--preview='${pkgs.bat}/bin/bat -pp --color=always {}'" ];
+      };
+      changeDirWidget.options = [ "--preview='${pkgs.eza}/bin/eza -la {}'" ];
     };
     programs.navi.enable = true;
     modules.shell.starship.enable = true;

@@ -17,11 +17,11 @@ in
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = pkgs.stdenv.isDarwin;
+        assertion = pkgs.stdenv.hostPlatform.isDarwin;
         message = "Raycast is only available on macOS.";
       }
     ];
 
-    home.packages = lib.optionals pkgs.stdenv.isDarwin [ pkgs.raycast ];
+    home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.raycast ];
   };
 }
