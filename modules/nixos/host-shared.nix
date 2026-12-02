@@ -41,9 +41,6 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    # eMudhra intermediate CA key compromise (Oct 2026, CVE-2026-111943).
-    security.pki.caCertificateBlacklist = [ "Comodo AAA Services root" ];
-
     services.earlyoom = {
       enable = true;
       enableNotifications = true;
