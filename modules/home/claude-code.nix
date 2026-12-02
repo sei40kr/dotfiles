@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   perSystem,
   lib,
   pkgs,
@@ -7,9 +8,14 @@
 }:
 
 let
+  inherit (builtins) readDir;
   inherit (lib)
+    attrNames
+    filter
     flatten
+    genAttrs
     getExe
+    hasPrefix
     makeBinPath
     mapAttrs
     mapAttrs'
@@ -103,6 +109,50 @@ let
     ruby = "ruby-lsp";
     rust = "rust-analyzer-lsp";
   };
+
+  # The pstack plugin can't be used for this: skillOverrides ignores
+  # third-party plugin skills, so enabling it would expose every pstack skill.
+  # The whole tree stays in the store, as the kept skills read the others'
+  # SKILL.md by path for poteto-mode's subagent rules and the principles.
+  pstackSrc = "${inputs.cursor-plugins}/harness/pstack/claude-code";
+  # The principles drop disable-model-invocation so they apply in any session,
+  # not only when another pstack skill reads them.
+  pstack = pkgs.runCommand "pstack" { } ''
+    cp -r ${pstackSrc} $out
+    chmod -R u+w $out
+    substituteInPlace $out/skills/*/SKILL.md \
+      --replace-quiet '](../../docs/' "]($out/docs/" \
+      --replace-quiet '](../' "]($out/skills/"
+    sed -i '/^disable-model-invocation: true$/d' $out/skills/principle-*/SKILL.md
+    substituteInPlace $out/docs/harness/claude-code.md \
+      --replace-fail '`pstack:poteto-agent`, `pstack:comment-sicko`' '`poteto-agent`, `comment-sicko`'
+  '';
+  pstackSkills = pkgs.linkFarm "pstack-skills" (
+    genAttrs (
+      [
+        "architect"
+        "arena"
+        "automate-me"
+        "blast-radius"
+        "bro"
+        "correct"
+        "figure-it-out"
+        "how"
+        "in-your-own-words"
+        "interrogate"
+        "no-comments"
+        "reframe"
+        "statechart"
+        "swarm"
+        "tdd"
+        "teach"
+        "technical-writing"
+        "unslop"
+        "why"
+      ]
+      ++ filter (hasPrefix "principle-") (attrNames (readDir "${pstackSrc}/skills"))
+    ) (name: "${pstack}/skills/${name}")
+  );
 
   convertMcpServer =
     name:
@@ -252,9 +302,17 @@ in
         };
       };
       mcpServers = mapAttrs convertMcpServer mcpCfg;
-      # The skills every agent gets. A string, as the option reads a bare
-      # derivation as an attribute set.
-      skills = "${aiCfg._combinedSkillsPath}";
+      # A string, as the option reads a bare derivation as an attribute set.
+      skills = "${pkgs.symlinkJoin {
+        name = "claude-code-skills";
+        paths = [
+          aiCfg._combinedSkillsPath
+          pstackSkills
+        ];
+      }}";
+      # no-comments spawns it. poteto-agent is left out: only poteto-mode's
+      # playbooks spawn it.
+      agents.comment-sicko = builtins.readFile "${pstackSrc}/agents/comment-sicko.md";
 
       # Standing rules, written to ~/.claude/CLAUDE.md. The workflows live in
       # the sei40kr/skills plugin; this block only dispatches to them and
