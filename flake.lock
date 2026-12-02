@@ -781,11 +781,11 @@
         "treefmt": "treefmt"
       },
       "locked": {
-        "lastModified": 1785056665,
-        "narHash": "sha256-GdPwgvsF91YREJjTn2BQ/O3xp5H3h4EbwF3TFsAgH4k=",
+        "lastModified": 1796201237,
+        "narHash": "sha256-nhQ1WOg/9fcX63KQDuDI2G8gZW1C1Xl9HmYB6pe8RQw=",
         "owner": "sei40kr",
         "repo": "rugit",
-        "rev": "01a4e25e42758eff5fa4e4b428237790d9d91bd2",
+        "rev": "6f156d8e54b2f3caff138277f169ca405413818d",
         "type": "github"
       },
       "original": {
