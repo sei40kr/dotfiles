@@ -109,6 +109,8 @@ in
           # Skip the first-run setup wizard; everything it configures is
           # declared here.
           setup_wizard_enabled = false;
+          # Restarting the service on a config change would otherwise kill them.
+          launch_apps_as_systemd_services = true;
           screen_corners.enabled = true;
           shadow.direction = "center";
           clipboard_enabled = true;
@@ -184,6 +186,8 @@ in
         lockscreen.transition = [ ];
       };
     };
+    # Spare what the launcher's dmenu entries start, which stay in the service's cgroup.
+    systemd.user.services.noctalia.Service.KillMode = "process";
 
     # Application-side wiring for Noctalia's GTK/Qt templates.
     # https://docs.noctalia.dev/theming/app-theming/
