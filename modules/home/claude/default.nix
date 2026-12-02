@@ -378,15 +378,6 @@ in
     # Enable remote control by overriding the wrapper's telemetry-disabling env var
     home.sessionVariables.DISABLE_NON_ESSENTIAL_MODEL_CALLS = "";
 
-    home.activation.claudeCodeDoctor = lib.hm.dag.entryAfter [ "claudeCodeSettings" ] ''
-      invalid=$(cd ~ && ${config.programs.claude-code.finalPackage}/bin/claude doctor </dev/null 2>&1 \
-        | ${pkgs.gawk}/bin/awk '/^Invalid settings$/ { p = 1 } p && /^$/ { exit } p') || true
-      if [[ -n $invalid ]]; then
-        warnEcho "claude doctor found invalid settings:"
-        echo "$invalid" >&2
-      fi
-    '';
-
     home.file.".claude/themes/tokyo-night.json".text =
       let
         # tokyonight.nvim "night" palette, named as in tokyonight.nvim.
