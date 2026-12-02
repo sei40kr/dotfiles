@@ -9,6 +9,11 @@ allowed-tools:
   - Bash(.claude/skills/nh-switch/scripts/nh-filtered:*)
   - Bash(journalctl -u earlyoom:*)
   - Bash(free:*)
+disallowed-tools:
+  - Bash(nh os switch:*)
+  - Bash(nh os boot:*)
+  - Bash(.claude/skills/nh-switch/scripts/nh-filtered os switch:*)
+  - Bash(.claude/skills/nh-switch/scripts/nh-filtered os boot:*)
 ---
 
 # nh switch
@@ -27,29 +32,42 @@ Pick the target:
 
 Run every command from the repository root with the sandbox disabled; nix needs the daemon socket and network. `scripts/nh-filtered` (next to this file) appends `--no-nom`, strips nh's forced ANSI colors, and prints only nh's `>`/`!` step lines, `warning:` lines, and whole `error:`/`Error:` blocks. It ends with `nh exit=<code> full-log=<path>`; judge success by the exit code, and read the full log when the filtered output is not enough to debug.
 
-1. Build first. It needs no user interaction, so start it right away and run it in the background:
+### home
+
+`home` needs no root, so switch directly:
+
+```bash
+.claude/skills/nh-switch/scripts/nh-filtered home switch . --diff never
+```
+
+### os
+
+1. Build:
 
    ```bash
-   # os
    .claude/skills/nh-switch/scripts/nh-filtered os build . --diff never -o result
-   # home
-   .claude/skills/nh-switch/scripts/nh-filtered home build . --diff never
    ```
 
-   On failure, fix the cause and rebuild. Do not switch.
+   On failure, fix the cause and rebuild.
 
-2. Switch once the build passes.
+2. Check whether the build changes glibc:
 
-   - `os` needs root and an interactive password prompt, so neither you nor a `!` command can run it. Hand the user this command to run in their own terminal; it switches the exact closure built in step 1 without re-evaluating. In a worktree, replace `/etc/dotfiles` with the worktree root:
+   ```bash
+   nix store diff-closures /run/current-system ./result | grep '^glibc:'
+   ```
+
+3. Hand the user the command for the result of step 2. Both need root and an interactive password prompt, so neither you nor a `!` command can run them; the user runs them in their own terminal. They apply the closure built in step 1 without re-evaluating. In a worktree, replace `/etc/dotfiles` with the worktree root.
+
+   - No glibc line: switch.
 
      ```bash
      nh os switch /etc/dotfiles/result --diff never
      ```
 
-   - `home` needs no root; run it yourself. The build is cached, so only evaluation re-runs:
+   - A glibc line: make it the boot default, then reboot. A switch would leave the running lock screen and greetd on the old glibc, unable to load the new PAM modules, so they would reject every password.
 
      ```bash
-     .claude/skills/nh-switch/scripts/nh-filtered home switch . --diff never
+     nh os boot /etc/dotfiles/result --diff never
      ```
 
 ## Out of memory
