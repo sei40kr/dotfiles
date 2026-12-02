@@ -72,6 +72,8 @@ in
   options.modules.term.rex = {
     enable = mkEnableOption "Rex";
 
+    remoteAccess.enable = mkEnableOption "access to the Rex server from other devices over Tailscale";
+
     # Rex.app bundles no themes for the colorschemes, so each one defines its own.
     themes = mkOption {
       type = attrsOf attrs;
@@ -112,6 +114,7 @@ in
       "Workspace.showsActivePaneBorder" = true;
       "Workspace.activePaneBorderColor" = "green";
       "Workspace.terminalOptionKeyBehavior" = "actsAsAlt";
+      "rex.server.tailnet-enabled" = cfg.remoteAccess.enable;
     };
 
     xdg.configFile."rex-rune/themes/${active}.json" = mkIf isLinux {
@@ -119,7 +122,10 @@ in
     };
 
     # Rex Rune only attaches to a running server, unlike Rex.app, which starts its own.
-    services.rex.enable = isLinux;
+    services.rex = {
+      enable = isLinux;
+      tailscale.enable = isLinux && cfg.remoteAccess.enable;
+    };
 
     xdg.terminal-exec = mkIf isLinux {
       enable = true;

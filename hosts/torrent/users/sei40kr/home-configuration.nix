@@ -85,7 +85,11 @@
     size = 18;
   };
   modules.term.colorschemes.active = "tokyo-night";
-  modules.term.rex.enable = true;
+  modules.term.rex = {
+    enable = true;
+    remoteAccess.enable = true;
+  };
+  services.rex.tailscale.hostname = "torrent";
 
   home.packages = with pkgs; [ vlc ];
 
