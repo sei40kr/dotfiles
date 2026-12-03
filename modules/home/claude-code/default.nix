@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   perSystem,
   lib,
   pkgs,
@@ -210,6 +211,8 @@ in
             ++ [
               # A commit is a reversible, safe operation.
               "Bash(git commit:*)"
+              # Only reads Claude Code transcripts.
+              "Bash(claude-history agent *)"
             ];
           deny =
             (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.deniedCommandPrefixes)
@@ -297,6 +300,19 @@ in
         - Never bulk-stage with `git add -A` or `git add .`; the harness denies them.
       '';
     };
+
+    # nixpkgs' cargo setup hook makes onig_sys, zstd-sys, and libsqlite3-sys
+    # link system libraries, which the upstream derivation does not provide.
+    home.packages = [
+      (perSystem.claude-history.default.overrideAttrs (old: {
+        nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
+        buildInputs = old.buildInputs ++ [
+          pkgs.oniguruma
+          pkgs.sqlite
+          pkgs.zstd
+        ];
+      }))
+    ];
 
     # Enable remote control by overriding the wrapper's telemetry-disabling env var
     home.sessionVariables.DISABLE_NON_ESSENTIAL_MODEL_CALLS = "";
@@ -443,5 +459,7 @@ in
           rainbow_violet_shimmer = c.magenta_bright;
         };
       };
+
+    modules.ai.skillPaths = [ "${inputs.claude-history}/skills" ];
   };
 }

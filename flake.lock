@@ -119,6 +119,26 @@
         "type": "github"
       }
     },
+    "claude-history": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793904334,
+        "narHash": "sha256-flR4kiJOEs3vE2O2jnCh/nkP+7W/3WV7fn1d1ycCuRk=",
+        "owner": "raine",
+        "repo": "claude-history",
+        "rev": "112fd514b911b90c9c2bfecbaa1d35e2f48d650c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "raine",
+        "repo": "claude-history",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1789760033,
@@ -724,6 +744,7 @@
       "inputs": {
         "agenix": "agenix",
         "blueprint": "blueprint",
+        "claude-history": "claude-history",
         "fenix": "fenix",
         "git-hooks": "git-hooks",
         "helix": "helix",

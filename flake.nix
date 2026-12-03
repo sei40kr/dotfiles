@@ -34,6 +34,12 @@
 
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
 
+    # TODO: Use llm-agents-nix's claude-history once numtide/llm-agents.nix ships it.
+    claude-history = {
+      url = "github:raine/claude-history";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-hazkey = {
       url = "github:aster-void/nix-hazkey";
       inputs = {
