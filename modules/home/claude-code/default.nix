@@ -291,13 +291,13 @@ in
             ''
         }
 
-        Follow the skills instead of improvising: `sei40kr-skills:commit` for commits and amends, `open-pr` for pull requests.
+        Follow the `sei40kr-skills:commit` skill for commits and amends instead of improvising.
 
         Whether or not a skill is running:
         - Commit the changes you made with the `sei40kr-skills:commit` skill as soon as the task is done, without asking; the user reviews your work as that commit's diff. Commit only hunks you wrote this session; leave the user's uncommitted changes (in `@` for jj) untouched unless they ask.
         - End every commit message with a `Co-Authored-By: <your model name> <noreply@anthropic.com>` trailer.
         - End every pull request body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-        - Never run destructive commands (`push --force`, `reset --hard`, `checkout .`, `restore .`, `clean -f`, `branch -D`, `jj abandon`, `jj restore`), change git/jj config, or skip hooks (`--no-verify`, `--no-gpg-sign`) unless the user asks for that exact action. Never force-push main/master; warn if asked.
+        - Never run destructive commands (`reset --hard`, `checkout .`, `restore .`, `clean -f`, `branch -D`, `jj abandon`, `jj restore`), change git/jj config, or skip hooks (`--no-verify`, `--no-gpg-sign`) unless the user asks for that exact action.
         - Never run interactive commands: no `-i` flags, and pass `-m` to every command that would otherwise open an editor.
         - Never bulk-stage with `git add -A` or `git add .`; the harness denies them.
       '';
