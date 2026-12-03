@@ -1,8 +1,8 @@
 { pkgs }:
 
 let
-  version = "0.1.0";
-  build = "2116";
+  version = "1.0.0";
+  build = "2275";
 in
 pkgs.stdenvNoCC.mkDerivation {
   pname = "rex-app";
@@ -11,7 +11,7 @@ pkgs.stdenvNoCC.mkDerivation {
   # From the preview appcast, https://blob.superlogical.com/public/rex-app/preview/appcast.xml
   src = pkgs.fetchurl {
     url = "https://blob.superlogical.com/public/rex-app/preview/Rex-${version}-${build}.dmg";
-    hash = "sha256-ZCSwV9+FGURpZlExAKUkZTlTAiDTxr5kfnj4oDLp/O0=";
+    hash = "sha256-bDkZ7sG1zKglqY/LvMSTadlmOuCRzz7IHbShTUCkbb0=";
   };
 
   # Rex.dmg is LZMA-compressed (ULMO), which is unsupported by undmg.
