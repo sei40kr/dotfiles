@@ -125,11 +125,6 @@ in
   options.modules.ai.claude-code = {
     enable = mkEnableOption "Claude Code";
 
-    claudebox = {
-      enable = mkEnableOption "claudebox";
-      package = mkPackageOption perSystem.llm-agents-nix "claudebox" { };
-    };
-
     cship = {
       enable = mkEnableOption "cship";
       package = mkPackageOption perSystem.self "cship" { };
@@ -448,9 +443,5 @@ in
           rainbow_violet_shimmer = c.magenta_bright;
         };
       };
-
-    home.packages = [
-      (mkIf cfg.claudebox.enable cfg.claudebox.package)
-    ];
   };
 }

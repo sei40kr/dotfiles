@@ -23,7 +23,6 @@
   modules.ai.agent-browser.enable = true;
   modules.ai.claude-code = {
     enable = true;
-    claudebox.enable = true;
     cship.enable = true;
   };
   home.shellAliases.claude-private = ''CLAUDE_CONFIG_DIR="$HOME/.claude-private" claude'';
