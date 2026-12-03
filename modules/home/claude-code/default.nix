@@ -216,11 +216,6 @@ in
               # A commit is a reversible, safe operation.
               "Bash(git commit:*)"
             ];
-          ask = [
-            # git push affects the remote and is hard to reverse, so always
-            # confirm with the user before pushing.
-            "Bash(git push:*)"
-          ];
           deny =
             (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.deniedCommandPrefixes)
             ++ (flatten (
@@ -304,7 +299,6 @@ in
         - Commit the changes you made with the `sei40kr-skills:commit` skill as soon as the task is done, without asking; the user reviews your work as that commit's diff. Commit only hunks you wrote this session; leave the user's uncommitted changes (in `@` for jj) untouched unless they ask.
         - End every commit message with a `Co-Authored-By: <your model name> <noreply@anthropic.com>` trailer.
         - End every pull request body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-        - Push only when the user explicitly asks.
         - Never run destructive commands (`push --force`, `reset --hard`, `checkout .`, `restore .`, `clean -f`, `branch -D`, `jj abandon`, `jj restore`), change git/jj config, or skip hooks (`--no-verify`, `--no-gpg-sign`) unless the user asks for that exact action. Never force-push main/master; warn if asked.
         - Never run interactive commands: no `-i` flags, and pass `-m` to every command that would otherwise open an editor.
         - Never bulk-stage with `git add -A` or `git add .`; the harness denies them.
