@@ -223,13 +223,6 @@ in
             };
             autoUpdate = true;
           };
-          ponytail = {
-            source = {
-              source = "github";
-              repo = "DietrichGebert/ponytail";
-            };
-            autoUpdate = false;
-          };
           yomiyasu = {
             source = {
               source = "github";
@@ -245,7 +238,6 @@ in
           "claude-api@anthropic-agent-skills" = true;
           "academy-guide@anthropic-agent-skills" = false;
           "discernment-nudge@anthropic-agent-skills" = false;
-          "ponytail@ponytail" = true;
           "yomiyasu@yomiyasu" = true;
         }
         // mapAttrs' (

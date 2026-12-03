@@ -41,12 +41,6 @@ let
     paths = [
       aiCfg._combinedSkillsPath
       "${inputs.skills}/skills"
-      (pkgs.linkFarm "ponytail-skills" [
-        {
-          name = "ponytail";
-          path = "${inputs.ponytail}/skills/ponytail";
-        }
-      ])
       # yomiyasu keeps SKILL.md at its repo root alongside a test corpus and a
       # nested skills/ directory, so pick out only what SKILL.md references
       (pkgs.linkFarm "yomiyasu-skills" [

@@ -51,11 +51,6 @@
       flake = false;
     };
 
-    ponytail = {
-      url = "github:DietrichGebert/ponytail";
-      flake = false;
-    };
-
     yomiyasu = {
       url = "github:nanaism/yomiyasu";
       flake = false;
