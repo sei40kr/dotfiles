@@ -35,6 +35,31 @@
     extensions = [ perSystem.self.raycastExtensions.pomodoro ];
   };
 
+  programs.microsoft-edge = {
+    enable = true;
+    # Edge comes from Self Service+ on this host.
+    package = null;
+    extensions = [
+      # Bitwarden Password Manager
+      { id = "nngceckbapebfimnlniiiahkandclblb"; }
+      # Claude in Chrome
+      { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; }
+    ];
+  };
+  # Edge reads unforced user defaults as recommended policies, so these stay changeable in its settings.
+  # programs.microsoft-edge has no policy option, so write them here.
+  targets.darwin.defaults."com.microsoft.Edge" = {
+    RestoreOnStartup = 4;
+    RestoreOnStartupURLs = [ "https://www.google.com/" ];
+    DefaultSearchProviderEnabled = true;
+    DefaultSearchProviderName = "Google";
+    DefaultSearchProviderKeyword = "google.com";
+    DefaultSearchProviderSearchURL = "https://www.google.com/search?q={searchTerms}";
+    DefaultSearchProviderSuggestURL = "https://www.google.com/complete/search?client=chrome&q={searchTerms}";
+    # Send the new tab page's Bing search box to the address bar.
+    NewTabPageSearchBox = "redirect";
+  };
+
   modules.dev.lang.java.enable = true;
   modules.dev.lang.javascript.enable = true;
   modules.dev.lang.nix.enable = true;
