@@ -69,8 +69,14 @@ in
       '';
     };
 
+    # workmux's open-pr leaves the PR for a human to submit in the browser,
+    # while pstack opens PRs unattended.
     modules.ai.skillPaths = [
-      "${workmux}/share/skills/workmux"
+      (pkgs.runCommandLocal "workmux-skills" { } ''
+        mkdir $out
+        ln -s ${workmux}/share/skills/workmux/* $out/
+        rm $out/open-pr
+      '')
     ];
 
     modules.ai.permissions.allowedCommandPrefixes = [
