@@ -273,10 +273,6 @@ in
           The brief names a report file outside the worktree.
           Wait with `workmux wait <handle>`, read the report, then run `workmux remove -f --keep-branch <handle>` unless the agent owns an open PR.
         ''}
-        # Coding
-
-        Load the `sei40kr-skills:code-comments` skill whenever you write or edit code, even when you plan to add no comments.
-
         # Version control
 
         Use `jj` when the repository has a `.jj` directory, even next to `.git`; otherwise `git`.
