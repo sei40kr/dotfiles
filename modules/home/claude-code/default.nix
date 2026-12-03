@@ -236,9 +236,7 @@ in
         sandbox.network.allowAllUnixSockets = true;
         language = "japanese";
         theme = "custom:tokyo-night";
-        # Use the classic main-screen renderer so scrollback stays in the
-        # terminal.
-        tui = "default";
+        tui = "fullscreen";
       }
       // optionalAttrs cfg.cship.enable {
         statusLine = {
