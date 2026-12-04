@@ -478,11 +478,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796160295,
-        "narHash": "sha256-aQ01xOFepHnqlzLuMh/XKPAmHKoS7t35KiuI7TCQ310=",
+        "lastModified": 1796329961,
+        "narHash": "sha256-JKW++vaPQhj5J1S/oJGbeBGEsqAQf1TKmADhUXWjNmk=",
         "owner": "sei40kr",
         "repo": "nix-lazyvim",
-        "rev": "c7c0c35157e81c149bdc24b881daa778d0710213",
+        "rev": "8bbd0a1fac4c2d7b742891330dde6cc687fe05ea",
         "type": "github"
       },
       "original": {
