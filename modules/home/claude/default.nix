@@ -289,7 +289,7 @@ in
         sandbox.network.allowAllUnixSockets = true;
         language = "japanese";
         theme = "custom:tokyo-night";
-        tui = "fullscreen";
+        tui = "default";
       }
       // optionalAttrs cfg.cship.enable {
         statusLine = {
