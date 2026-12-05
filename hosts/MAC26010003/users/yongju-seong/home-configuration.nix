@@ -21,7 +21,7 @@
   };
 
   modules.ai.agent-browser.enable = true;
-  modules.ai.claude-code = {
+  modules.ai.claude = {
     enable = true;
     cship.enable = true;
   };

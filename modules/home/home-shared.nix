@@ -11,7 +11,7 @@
     inputs.self.homeModules.azure
     inputs.self.homeModules.browser-shared
     inputs.self.homeModules.cc
-    inputs.self.homeModules.claude-code
+    inputs.self.homeModules.claude
     inputs.self.homeModules.codex
     inputs.self.homeModules.docker
     inputs.self.homeModules.editor-shared

@@ -21,7 +21,7 @@ let
     nameValuePair
     optionalAttrs
     ;
-  cfg = config.modules.ai.claude-code;
+  cfg = config.modules.ai.claude;
   aiCfg = config.modules.ai;
   workmuxCfg = config.modules.dev.tools.workmux;
   mcpCfg = aiCfg.mcpServers;
@@ -141,7 +141,7 @@ let
       throw "Unknown transport type ${transport} for MCP server ${name}";
 in
 {
-  options.modules.ai.claude-code = {
+  options.modules.ai.claude = {
     enable = mkEnableOption "Claude Code";
 
     cship = {

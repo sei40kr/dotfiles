@@ -40,7 +40,7 @@ in
         # Urql Devtools
         { id = "jdbinjkmfkbalmhjlbjkfmkmlhpmgcmj"; }
       ]
-      ++ optionals config.modules.ai.claude-code.enable [
+      ++ optionals config.modules.ai.claude.enable [
         # Claude in Chrome
         { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; }
       ];
