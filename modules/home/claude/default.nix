@@ -164,6 +164,8 @@ in
         # the standing rules.
         includeGitInstructions = false;
         env = {
+          # Connect Claude in Chrome in every session, as --chrome does.
+          CLAUDE_CODE_ENABLE_CFC = "1";
           CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL = "1";
           DISABLE_AUTOUPDATER = "1";
           # DISABLE_AUTOUPDATER above also turns off the plugin auto-update
