@@ -9,26 +9,8 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
-    mapAttrs
     ;
-  aiCfg = config.modules.ai;
-  cfg = aiCfg.codex;
-
-  # Convert MCP server config to Codex format
-  convertMcpServer =
-    name:
-    { transport, ... }@server:
-    if transport == "stdio" then
-      {
-        inherit (server) command args env;
-      }
-    else if transport == "http" || transport == "sse" then
-      {
-        inherit (server) url;
-        http_headers = server.headers;
-      }
-    else
-      throw "Unknown transport type ${transport} for server ${name}";
+  cfg = config.modules.ai.codex;
 in
 {
   options.modules.ai.codex = {
@@ -39,13 +21,15 @@ in
     programs.codex = {
       enable = true;
       package = perSystem.llm-agents-nix.codex;
+      enableMcpIntegration = true;
       settings = {
-        mcp_servers = mapAttrs convertMcpServer aiCfg.mcpServers;
         tui = {
           notifications = true;
           notification_method = "osc9";
         };
       };
     };
+
+    programs.mcp.enable = true;
   };
 }

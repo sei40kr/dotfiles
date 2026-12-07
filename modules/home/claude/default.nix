@@ -11,7 +11,6 @@ let
   inherit (lib)
     getExe
     makeBinPath
-    mapAttrs
     mapAttrs'
     mkEnableOption
     mkIf
@@ -23,7 +22,6 @@ let
   cfg = config.modules.ai.claude;
   aiCfg = config.modules.ai;
   workmuxCfg = config.modules.dev.tools.workmux;
-  mcpCfg = aiCfg.mcpServers;
 
   # Each module carries its own leading separator so an empty module leaves
   # no dangling one.
@@ -122,22 +120,6 @@ let
     [ -n "$root" ] || exit 0
     echo "The user started poteto-mode in this session: work this message under it, whether or not they name it again. If its skill text is no longer in your context, read \`$root/skills/poteto-mode/SKILL.md\`."
   '';
-
-  convertMcpServer =
-    name:
-    { transport, ... }@server:
-    if transport == "stdio" then
-      {
-        inherit (server) command args env;
-        type = "stdio";
-      }
-    else if transport == "sse" || transport == "http" then
-      {
-        inherit (server) url headers;
-        type = transport;
-      }
-    else
-      throw "Unknown transport type ${transport} for MCP server ${name}";
 in
 {
   options.modules.ai.claude = {
@@ -281,7 +263,7 @@ in
           padding = 0;
         };
       };
-      mcpServers = mapAttrs convertMcpServer mcpCfg;
+      enableMcpIntegration = true;
       skills = "${pkgs.symlinkJoin {
         name = "claude-code-skills";
         paths = [
@@ -499,5 +481,7 @@ in
     targets.darwin.defaults."com.anthropic.claudefordesktop" = mkIf isDarwin {
       disableAutoUpdates = true;
     };
+
+    programs.mcp.enable = true;
   };
 }

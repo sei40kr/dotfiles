@@ -25,13 +25,8 @@ in
       statix
     ];
 
-    modules.ai.mcpServers = mkIf pkgs.stdenv.hostPlatform.isLinux {
-      nixos = rec {
-        transport = "stdio";
-        package = pkgs.mcp-nixos;
-        command = "${package}/bin/mcp-nixos";
-        args = [ ];
-      };
+    programs.mcp.servers = mkIf pkgs.stdenv.hostPlatform.isLinux {
+      nixos.command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
     };
 
     modules.editors.lspServers.nil_ls = rec {

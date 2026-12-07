@@ -30,12 +30,7 @@ in
       tfv = "terraform validate";
     };
 
-    modules.ai.mcpServers.terraform = rec {
-      transport = "stdio";
-      package = pkgs.terraform-mcp-server;
-      command = "${package}/bin/terraform-mcp-server";
-      args = [ ];
-    };
+    programs.mcp.servers.terraform.command = "${pkgs.terraform-mcp-server}/bin/terraform-mcp-server";
 
     modules.editors.lspServers.terraformls = rec {
       package = pkgs.terraform-ls;
