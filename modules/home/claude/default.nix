@@ -338,6 +338,8 @@ in
         ];
       }))
       perSystem.llm-agents-nix.claude-desktop
+      # Voice dictation records audio with SoX's `rec`
+      pkgs.sox
     ];
 
     # Enable remote control by overriding the wrapper's telemetry-disabling env var
