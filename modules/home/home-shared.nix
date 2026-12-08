@@ -18,7 +18,6 @@
     inputs.self.homeModules.emacs
     inputs.self.homeModules.fastfetch
     inputs.self.homeModules.flutter
-    inputs.self.homeModules.gemini-cli
     inputs.self.homeModules.git
     inputs.self.homeModules.github
     inputs.self.homeModules.go

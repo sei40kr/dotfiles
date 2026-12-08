@@ -131,57 +131,5 @@ in
         }
       ];
     };
-    programs.gemini-cli.settings.hooks = {
-      BeforeAgent = [
-        {
-          hooks = [
-            {
-              type = "command";
-              command = "${workmuxBin} set-window-status working";
-            }
-          ];
-        }
-      ];
-      Notification = [
-        {
-          hooks = [
-            {
-              type = "command";
-              command = "${workmuxBin} set-window-status waiting";
-            }
-          ];
-        }
-      ];
-      AfterTool = [
-        {
-          hooks = [
-            {
-              type = "command";
-              command = "${workmuxBin} set-window-status working";
-            }
-          ];
-        }
-      ];
-      AfterAgent = [
-        {
-          hooks = [
-            {
-              type = "command";
-              command = "${workmuxBin} set-window-status done";
-            }
-          ];
-        }
-      ];
-      SessionEnd = [
-        {
-          hooks = [
-            {
-              type = "command";
-              command = "${workmuxBin} set-window-status done";
-            }
-          ];
-        }
-      ];
-    };
   };
 }
