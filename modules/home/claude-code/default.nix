@@ -244,9 +244,14 @@ in
         };
       };
       mcpServers = mapAttrs convertMcpServer mcpCfg;
-      # The skills every agent gets. A string, as the option reads a bare
-      # derivation as an attribute set.
-      skills = "${aiCfg._combinedSkillsPath}";
+      skills = "${pkgs.symlinkJoin {
+        name = "claude-code-skills";
+        paths = [
+          aiCfg._combinedSkillsPath
+          "${inputs.claude-history}/skills"
+          ./skills
+        ];
+      }}";
 
       # Standing rules, written to ~/.claude/CLAUDE.md. The workflows live in
       # the sei40kr/skills plugin; this block only dispatches to them and
@@ -459,7 +464,5 @@ in
           rainbow_violet_shimmer = c.magenta_bright;
         };
       };
-
-    modules.ai.skillPaths = [ "${inputs.claude-history}/skills" ];
   };
 }
