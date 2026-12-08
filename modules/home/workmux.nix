@@ -89,14 +89,6 @@ in
       '')
     ];
 
-    modules.ai.permissions.allowedCommandPrefixes = [
-      "workmux list"
-      "workmux ls"
-      "workmux open"
-      "workmux dashboard"
-      "workmux config"
-    ];
-
     # Status tracking hooks (equivalent to `workmux setup --hooks`)
     programs.claude-code.settings.hooks = {
       UserPromptSubmit = [

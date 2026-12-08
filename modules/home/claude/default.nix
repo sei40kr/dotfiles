@@ -9,12 +9,10 @@
 
 let
   inherit (lib)
-    flatten
     getExe
     makeBinPath
     mapAttrs
     mapAttrs'
-    mapAttrsToList
     mkEnableOption
     mkIf
     mkPackageOption
@@ -242,34 +240,19 @@ in
           nameValuePair "${plugin}@claude-plugins-official" config.modules.dev.lang.${lang}.enable
         ) lspPlugins;
         permissions = {
-          allow =
-            (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.allowedCommandPrefixes)
-            ++ (map (domain: "WebFetch(domain:${domain})") aiCfg.permissions.allowedFetchDomains)
-            ++ (flatten (
-              mapAttrsToList (
-                name: server: map (tool: "mcp__plugin_hm_${name}__${tool}") server.allowedTools
-              ) mcpCfg
-            ))
-            ++ [
-              # A commit is a reversible, safe operation.
-              "Bash(git commit:*)"
-              # Only reads Claude Code transcripts.
-              "Bash(claude-history agent *)"
-            ];
-          deny =
-            (map (cmd: "Bash(${cmd} *)") aiCfg.permissions.deniedCommandPrefixes)
-            ++ (flatten (
-              mapAttrsToList (
-                name: server: map (tool: "mcp__plugin_hm_${name}__${tool}") server.deniedTools
-              ) mcpCfg
-            ))
-            ++ [
-              # Claude Code tends to reach for `git add .` / `git add -A` and
-              # end up committing files that should not be committed. Force it
-              # to stage files explicitly by name.
-              "Bash(git add .)"
-              "Bash(git add -A)"
-            ];
+          allow = [
+            # A commit is a reversible, safe operation.
+            "Bash(git commit:*)"
+            # Only reads Claude Code transcripts.
+            "Bash(claude-history agent *)"
+          ];
+          deny = [
+            # Claude Code tends to reach for `git add .` / `git add -A` and
+            # end up committing files that should not be committed. Force it
+            # to stage files explicitly by name.
+            "Bash(git add .)"
+            "Bash(git add -A)"
+          ];
           # pstack's skills read each other with Read and Glob from the plugin
           # cache, outside the working directory.
           additionalDirectories = [ "~/.claude/plugins/cache/cursor-plugins/pstack" ];
