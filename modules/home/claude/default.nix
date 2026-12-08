@@ -21,6 +21,7 @@ let
     nameValuePair
     optionalAttrs
     ;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   cfg = config.modules.ai.claude;
   aiCfg = config.modules.ai;
   workmuxCfg = config.modules.dev.tools.workmux;
@@ -142,7 +143,7 @@ let
 in
 {
   options.modules.ai.claude = {
-    enable = mkEnableOption "Claude Code";
+    enable = mkEnableOption "Claude Code and Claude Desktop";
 
     cship = {
       enable = mkEnableOption "cship";
@@ -367,6 +368,7 @@ in
           pkgs.zstd
         ];
       }))
+      perSystem.llm-agents-nix.claude-desktop
     ];
 
     # Enable remote control by overriding the wrapper's telemetry-disabling env var
@@ -514,5 +516,10 @@ in
           rainbow_violet_shimmer = c.magenta_bright;
         };
       };
+
+    # Claude.app cannot replace itself in the read-only store.
+    targets.darwin.defaults."com.anthropic.claudefordesktop" = mkIf isDarwin {
+      disableAutoUpdates = true;
+    };
   };
 }
