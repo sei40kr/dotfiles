@@ -13,6 +13,15 @@ let
   inherit (perSystem.llm-agents-nix) workmux;
   workmuxBin = "${workmux}/bin/workmux";
 
+  # workmux passes a brief to the agent as `-- <brief>`. Starting it with
+  # /pstack:poteto-mode puts the new session in poteto-mode.
+  claude-with-poteto-mode = pkgs.writeShellScript "claude-with-poteto-mode" ''
+    if [ "$#" -eq 2 ] && [ "$1" = -- ] && [ "''${2#/}" = "$2" ]; then
+      set -- -- "/pstack:poteto-mode $2"
+    fi
+    exec claude "$@"
+  '';
+
   # carapace ignores ~/.config on macOS unless XDG_CONFIG_HOME is set.
   carapaceConfigDir =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -43,6 +52,7 @@ in
       text = ''
         nerdfont: true
         mode: session
+        ${lib.optionalString config.modules.ai.claude.enable "agent: ${claude-with-poteto-mode}"}
 
         panes:
           - command: <agent>
