@@ -106,6 +106,24 @@ let
     rust = "rust-analyzer-lsp";
   };
 
+  # Claude Code has no Cursor Custom Mode, so this hook keeps poteto-mode on
+  # for the rest of a session once the user starts it with /pstack:poteto-mode.
+  poteto-mode = pkgs.writeShellScript "poteto-mode" ''
+    input=$(cat)
+    session=$(printf '%s' "$input" | ${getExe pkgs.jq} -r '.session_id // empty')
+    [ -n "$session" ] || exit 0
+    flag="$HOME/.claude/poteto-mode/$session"
+    if printf '%s' "$input" | ${getExe pkgs.jq} -e '.prompt | test("^/(pstack:)?poteto-mode(\\s|$)")' >/dev/null; then
+      mkdir -p "''${flag%/*}" && touch "$flag"
+      exit 0
+    fi
+    [ -e "$flag" ] || exit 0
+    root=$(${getExe pkgs.jq} -r '.plugins["pstack@cursor-plugins"][0].installPath // empty' \
+      "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null)
+    [ -n "$root" ] || exit 0
+    echo "The user started poteto-mode in this session: work this message under it, whether or not they name it again. If its skill text is no longer in your context, read \`$root/skills/poteto-mode/SKILL.md\`."
+  '';
+
   convertMcpServer =
     name:
     { transport, ... }@server:
@@ -177,12 +195,32 @@ in
             };
             autoUpdate = false;
           };
-          pstack-claude = {
+          cursor-plugins = {
             source = {
               source = "github";
-              repo = "michael-denyer/pstack-claude";
+              repo = "cursor/plugins";
             };
-            autoUpdate = false;
+            autoUpdate = true;
+          };
+          # cursor/plugins lists only pstack for Claude Code, so cursor-team-kit,
+          # whose skills pstack calls, is declared here. A plugin without a
+          # version follows the repo's commits.
+          cursor-extras = {
+            source = {
+              source = "settings";
+              name = "cursor-extras";
+              plugins = [
+                {
+                  name = "cursor-team-kit";
+                  source = {
+                    source = "git-subdir";
+                    url = "cursor/plugins";
+                    path = "cursor-team-kit";
+                  };
+                }
+              ];
+            };
+            autoUpdate = true;
           };
         };
         enabledPlugins = {
@@ -193,7 +231,8 @@ in
           "academy-guide@anthropic-agent-skills" = false;
           "discernment-nudge@anthropic-agent-skills" = false;
           "yomiyasu@yomiyasu" = true;
-          "pstack@pstack-claude" = true;
+          "pstack@cursor-plugins" = true;
+          "cursor-team-kit@cursor-extras" = true;
         }
         // mapAttrs' (
           lang: plugin:
@@ -228,7 +267,20 @@ in
               "Bash(git add .)"
               "Bash(git add -A)"
             ];
+          # pstack's skills read each other with Read and Glob from the plugin
+          # cache, outside the working directory.
+          additionalDirectories = [ "~/.claude/plugins/cache/cursor-plugins/pstack" ];
         };
+        hooks.UserPromptSubmit = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${poteto-mode}";
+              }
+            ];
+          }
+        ];
         # Commit signing talks to gpg-agent and keyboxd over Unix sockets.
         # Linux seccomp cannot allow sockets by path, so allow them all.
         sandbox.network.allowAllUnixSockets = true;
@@ -261,8 +313,6 @@ in
       # cloud cannot clone, such as intranet ones.
       context = ''
         # pstack
-
-        @~/.claude/pstack-models.md
 
         Run an agent a pstack skill puts in its own worktree in a Claude Code cloud session: an `Agent` call with `isolation: "remote"`.
         The cloud clones the repository from GitHub, so the brief names a base commit already on `origin`, and the agent pushes its branch for you to fetch and review.
