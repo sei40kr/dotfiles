@@ -317,6 +317,8 @@ in
       context = ''
         # pstack
 
+        @~/.claude/pstack-models.md
+
         Run an agent a pstack skill puts in its own worktree in a Claude Code cloud session: an `Agent` call with `isolation: "remote"`.
         The cloud clones the repository from GitHub, so the brief names a base commit already on `origin`, and the agent pushes its branch for you to fetch and review.
         ${
