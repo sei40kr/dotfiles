@@ -37,24 +37,33 @@ bind("ctrl+t", "pane.send_key", { key = "ctrl+t" })
 bind("ctrl+p", "client.tab.previous")
 bind("ctrl+n", "client.tab.next")
 
+-- tmux's bind -r: the action re-enters a one-shot mode, so the keys of that
+-- mode keep working without the prefix until another key is pressed.
+local function bind_repeatable(mode, key, name, title, action, args)
+  rex.action({
+    name = name,
+    title = title .. " (repeatable)",
+    run = function()
+      rex.client.queue(action, args)
+      rex.client.queue("client.mode.enter", { name = mode, once = true })
+    end,
+  })
+  bind(key, name)
+  rex.bind(mode .. "/" .. key, name)
+end
+
 -- tmux-pain-control
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   bind(key, "pane.focus." .. direction)
   bind("ctrl+" .. key, "pane.focus." .. direction)
-
-  -- tmux's bind -r: each resize re-enters a one-shot mode, so HJKL keeps
-  -- resizing without the prefix until another key is pressed.
-  local action = "pane_resize_" .. direction
-  rex.action({
-    name = action,
-    title = "Resize Pane " .. direction .. " (repeatable)",
-    run = function()
-      rex.client.queue("pane.resize", { direction = direction, amount = 5 })
-      rex.client.queue("client.mode.enter", { name = "resize", once = true })
-    end,
-  })
-  bind("shift+" .. key, action)
-  rex.bind("resize/shift+" .. key, action)
+  bind_repeatable(
+    "resize",
+    "shift+" .. key,
+    "pane_resize_" .. direction,
+    "Resize Pane " .. direction:gsub("^%l", string.upper),
+    "pane.resize",
+    { direction = direction, amount = 5 }
+  )
 end
 for _, key in ipairs({ "shift+\\", "\\", "shift+5" }) do -- | \ %
   bind(key, "pane.split", { direction = "right" })
@@ -62,8 +71,8 @@ end
 for _, key in ipairs({ "-", "shift+-", "shift+'" }) do -- - _ "
   bind(key, "pane.split", { direction = "down" })
 end
-bind("shift+,", "client.tab.move.backward") -- <
-bind("shift+.", "client.tab.move.forward") -- >
+bind_repeatable("tab-move", "shift+,", "tab_move_backward", "Move Tab Backward", "client.tab.move.backward") -- <
+bind_repeatable("tab-move", "shift+.", "tab_move_forward", "Move Tab Forward", "client.tab.move.forward") -- >
 
 -- workmux's agent dashboard: agents by status, to jump to one.
 bind("ctrl+s", "@activity@")
