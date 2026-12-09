@@ -57,6 +57,11 @@
       flake = false;
     };
 
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+
     yomiyasu = {
       url = "github:nanaism/yomiyasu";
       flake = false;

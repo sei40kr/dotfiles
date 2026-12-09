@@ -530,6 +530,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796808531,
+        "narHash": "sha256-vgoOSkP9+dSqy/O9tmJw2JdtFRptEvM0/tXEK9A6J68=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -753,6 +769,7 @@
         "lazyvim": "lazyvim",
         "llm-agents-nix": "llm-agents-nix",
         "luciole": "luciole",
+        "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-hazkey": "nix-hazkey",
         "nixpkgs": "nixpkgs_3",
