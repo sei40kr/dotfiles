@@ -43,7 +43,7 @@ in
     modules.ai.skillPaths = [
       "${perSystem.llm-agents-nix.git-surgeon}/share/skills/git-surgeon"
       ././skills
-      # Only the upstream-planning skills: pstack and sei40kr/skills cover the
+      # Only the upstream-planning skills: tstack and sei40kr/skills cover the
       # rest. The appended sections add a language choice and a repo ticket
       # template to the per-repo setup.
       (pkgs.runCommandLocal "mattpocock-skills" { } ''

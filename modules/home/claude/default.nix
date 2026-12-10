@@ -102,24 +102,6 @@ let
     ruby = "ruby-lsp";
     rust = "rust-analyzer-lsp";
   };
-
-  # Claude Code has no Cursor Custom Mode, so this hook keeps poteto-mode on
-  # for the rest of a session once the user starts it with /pstack:poteto-mode.
-  poteto-mode = pkgs.writeShellScript "poteto-mode" ''
-    input=$(cat)
-    session=$(printf '%s' "$input" | ${getExe pkgs.jq} -r '.session_id // empty')
-    [ -n "$session" ] || exit 0
-    flag="$HOME/.claude/poteto-mode/$session"
-    if printf '%s' "$input" | ${getExe pkgs.jq} -e '.prompt | test("^/(pstack:)?poteto-mode(\\s|$)")' >/dev/null; then
-      mkdir -p "''${flag%/*}" && touch "$flag"
-      exit 0
-    fi
-    [ -e "$flag" ] || exit 0
-    root=$(${getExe pkgs.jq} -r '.plugins["pstack@cursor-plugins"][0].installPath // empty' \
-      "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null)
-    [ -n "$root" ] || exit 0
-    echo "The user started poteto-mode in this session: work this message under it, whether or not they name it again. If its skill text is no longer in your context, read \`$root/skills/poteto-mode/SKILL.md\`."
-  '';
 in
 {
   options.modules.ai.claude = {
@@ -146,6 +128,9 @@ in
         env = {
           # Connect Claude in Chrome in every session, as --chrome does.
           CLAUDE_CODE_ENABLE_CFC = "1";
+          # tstack's playbooks copy their steps into the task list (TaskCreate),
+          # which Claude Code leaves off for some models.
+          CLAUDE_CODE_ENABLE_TODO_TOOLS = "1";
           CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL = "1";
           DISABLE_AUTOUPDATER = "1";
           # DISABLE_AUTOUPDATER above also turns off the plugin auto-update
@@ -178,30 +163,12 @@ in
             };
             autoUpdate = false;
           };
-          cursor-plugins = {
+          # tstack, pstack rewritten for Claude Code with the cursor-team-kit
+          # skills it calls bundled.
+          tomato-mode = {
             source = {
               source = "github";
-              repo = "cursor/plugins";
-            };
-            autoUpdate = true;
-          };
-          # cursor/plugins lists only pstack for Claude Code, so cursor-team-kit,
-          # whose skills pstack calls, is declared here. A plugin without a
-          # version follows the repo's commits.
-          cursor-extras = {
-            source = {
-              source = "settings";
-              name = "cursor-extras";
-              plugins = [
-                {
-                  name = "cursor-team-kit";
-                  source = {
-                    source = "git-subdir";
-                    url = "cursor/plugins";
-                    path = "cursor-team-kit";
-                  };
-                }
-              ];
+              repo = "sei40kr/tomato-mode";
             };
             autoUpdate = true;
           };
@@ -214,8 +181,10 @@ in
           "academy-guide@anthropic-agent-skills" = false;
           "discernment-nudge@anthropic-agent-skills" = false;
           "yomiyasu@yomiyasu" = true;
-          "pstack@cursor-plugins" = true;
-          "cursor-team-kit@cursor-extras" = true;
+          "tstack@tomato-mode" = true;
+          # settings.json is merged into, so a dropped key stays enabled.
+          "pstack@cursor-plugins" = false;
+          "cursor-team-kit@cursor-extras" = false;
         }
         // mapAttrs' (
           lang: plugin:
@@ -235,20 +204,10 @@ in
             "Bash(git add .)"
             "Bash(git add -A)"
           ];
-          # pstack's skills read each other with Read and Glob from the plugin
+          # tstack's skills read each other with Read and Glob from the plugin
           # cache, outside the working directory.
-          additionalDirectories = [ "~/.claude/plugins/cache/cursor-plugins/pstack" ];
+          additionalDirectories = [ "~/.claude/plugins/cache/tomato-mode/tstack" ];
         };
-        hooks.UserPromptSubmit = [
-          {
-            hooks = [
-              {
-                type = "command";
-                command = "${poteto-mode}";
-              }
-            ];
-          }
-        ];
         # Commit signing talks to gpg-agent and keyboxd over Unix sockets.
         # Linux seccomp cannot allow sockets by path, so allow them all.
         sandbox.network.allowAllUnixSockets = true;
@@ -275,16 +234,16 @@ in
 
       # Standing rules, written to ~/.claude/CLAUDE.md. The workflows live in
       # the sei40kr/skills plugin; this block only dispatches to them and
-      # states what must hold even when no skill is running. pstack's worktree
+      # states what must hold even when no skill is running. tstack's worktree
       # agents run in the cloud, as Cursor's cloud agents did, and fall back to
       # workmux (so the operator can watch each session) for repositories the
       # cloud cannot clone, such as intranet ones.
       context = ''
-        # pstack
+        # tstack
 
-        @~/.claude/pstack-models.md
+        @~/.claude/tstack-models.md
 
-        Run an agent a pstack skill puts in its own worktree in a Claude Code cloud session: an `Agent` call with `isolation: "remote"`.
+        Run an agent a tstack skill puts in its own worktree in a Claude Code cloud session: an `Agent` call with `isolation: "remote"`.
         The cloud clones the repository from GitHub, so the brief names a base commit already on `origin`, and the agent pushes its branch for you to fetch and review.
         ${
           if workmuxCfg.enable then

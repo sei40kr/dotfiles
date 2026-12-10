@@ -14,10 +14,10 @@ let
   workmuxBin = "${workmux}/bin/workmux";
 
   # workmux passes a brief to the agent as `-- <brief>`. Starting it with
-  # /pstack:poteto-mode puts the new session in poteto-mode.
-  claude-with-poteto-mode = pkgs.writeShellScript "claude-with-poteto-mode" ''
+  # /tstack:tomato-mode puts the new session in tomato-mode.
+  claude-with-tomato-mode = pkgs.writeShellScript "claude-with-tomato-mode" ''
     if [ "$#" -eq 2 ] && [ "$1" = -- ] && [ "''${2#/}" = "$2" ]; then
-      set -- -- "/pstack:poteto-mode $2"
+      set -- -- "/tstack:tomato-mode $2"
     fi
     exec claude "$@"
   '';
@@ -52,7 +52,7 @@ in
       text = ''
         nerdfont: true
         mode: session
-        ${lib.optionalString config.modules.ai.claude.enable "agent: ${claude-with-poteto-mode}"}
+        ${lib.optionalString config.modules.ai.claude.enable "agent: ${claude-with-tomato-mode}"}
 
         panes:
           - command: <agent>
@@ -80,7 +80,7 @@ in
     };
 
     # workmux's open-pr leaves the PR for a human to submit in the browser,
-    # while pstack opens PRs unattended.
+    # while tstack opens PRs unattended.
     modules.ai.skillPaths = [
       (pkgs.runCommandLocal "workmux-skills" { } ''
         mkdir $out
