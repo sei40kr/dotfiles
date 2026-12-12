@@ -13,13 +13,9 @@ let
   inherit (perSystem.llm-agents-nix) workmux;
   workmuxBin = "${workmux}/bin/workmux";
 
-  # workmux passes a brief to the agent as `-- <brief>`. Starting it with
-  # /tstack:tomato-mode puts the new session in tomato-mode.
+  # tstack's Tomato output style keeps every task of the session in tomato-mode.
   claude-with-tomato-mode = pkgs.writeShellScript "claude-with-tomato-mode" ''
-    if [ "$#" -eq 2 ] && [ "$1" = -- ] && [ "''${2#/}" = "$2" ]; then
-      set -- -- "/tstack:tomato-mode $2"
-    fi
-    exec claude "$@"
+    exec claude --settings '{"outputStyle":"tstack:Tomato"}' "$@"
   '';
 
   # carapace ignores ~/.config on macOS unless XDG_CONFIG_HOME is set.
