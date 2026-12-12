@@ -233,8 +233,8 @@ in
       }}";
 
       # Standing rules, written to ~/.claude/CLAUDE.md. The workflows live in
-      # the sei40kr/skills plugin; this block only dispatches to them and
-      # states what must hold even when no skill is running. tstack's worktree
+      # the sei40kr/skills plugin; this block dispatches to them and holds the
+      # rules that must apply before a skill loads. tstack's worktree
       # agents run in the cloud, as Cursor's cloud agents did, and fall back to
       # a local worktree for repositories the cloud cannot clone, such as
       # intranet ones.
@@ -262,15 +262,12 @@ in
             ''
         }
 
-        Follow the `sei40kr-skills:commit` skill for commits and amends instead of improvising.
-
-        Whether or not a skill is running:
-        - Commit the changes you made with the `sei40kr-skills:commit` skill as soon as the task is done, without asking; the user reviews your work as that commit's diff. Commit only hunks you wrote this session; leave the user's uncommitted changes (in `@` for jj) untouched unless they ask.
-        - End every commit message with a `Co-Authored-By: <your model name> <noreply@anthropic.com>` trailer.
-        - End every pull request body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
         - Never run destructive commands (`reset --hard`, `checkout .`, `restore .`, `clean -f`, `branch -D`, `jj abandon`, `jj restore`), change git/jj config, or skip hooks (`--no-verify`, `--no-gpg-sign`) unless the user asks for that exact action.
         - Never run interactive commands: no `-i` flags, and pass `-m` to every command that would otherwise open an editor.
-        - Never bulk-stage with `git add -A` or `git add .`; the harness denies them.
+        - Make every commit and amend with the `sei40kr-skills:commit` skill. Once a task is done, commit without asking; the user reviews your work as that commit's diff. Commit only hunks you wrote this session; leave the user's uncommitted changes (in `@` for jj) untouched unless they ask.
+        - When a change belongs with a commit not yet pushed, such as a fix or follow-up to one made earlier in this session, fold it into that commit and revise its message instead of stacking a new one. Never rewrite pushed history.
+        - End every commit message with a `Co-Authored-By: <your model name> <noreply@anthropic.com>` trailer.
+        - End every pull request body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
       '';
     };
 
