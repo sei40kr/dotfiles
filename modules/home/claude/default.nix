@@ -236,8 +236,8 @@ in
       # the sei40kr/skills plugin; this block only dispatches to them and
       # states what must hold even when no skill is running. tstack's worktree
       # agents run in the cloud, as Cursor's cloud agents did, and fall back to
-      # workmux (so the operator can watch each session) for repositories the
-      # cloud cannot clone, such as intranet ones.
+      # a local worktree for repositories the cloud cannot clone, such as
+      # intranet ones.
       context = ''
         # tstack
 
@@ -245,19 +245,8 @@ in
 
         Run an agent a tstack skill puts in its own worktree in a Claude Code cloud session: an `Agent` call with `isolation: "remote"`.
         The cloud clones the repository from GitHub, so the brief names a base commit already on `origin`, and the agent pushes its branch for you to fetch and review.
-        ${
-          if workmuxCfg.enable then
-            ''
-              When `origin` is not on github.com, the base is not pushed, or the cloud dispatch fails, run the agent with workmux instead: `workmux add <branch> -b -P <brief-file>` from the repository root, not `isolation: "worktree"`.
-              `--pr <number>` or `--base <commit>` picks the checkout.
-              The brief names a report file outside the worktree.
-              Wait with `workmux wait <handle>`, read the report, then run `workmux remove -f --keep-branch <handle>` unless the agent owns an open PR.
-            ''
-          else
-            ''
-              When `origin` is not on github.com, the base is not pushed, or the cloud dispatch fails, use `isolation: "worktree"` instead.
-            ''
-        }
+        When `origin` is not on github.com, the base is not pushed, or the cloud dispatch fails, use `isolation: "worktree"` instead.
+
         # Version control
 
         Use `jj` when the repository has a `.jj` directory, even next to `.git`; otherwise `git`.
