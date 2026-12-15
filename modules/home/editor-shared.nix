@@ -126,6 +126,12 @@ in
         };
         description = "UI font configuration";
       };
+
+      dpi = mkOption {
+        type = types.ints.positive;
+        default = 96;
+        description = "Logical DPI at which editors lay out a font's point size: 72 on macOS, 96 on Linux";
+      };
     };
 
     lspServers = mkOption {

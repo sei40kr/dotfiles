@@ -176,6 +176,27 @@
         "type": "github"
       }
     },
+    "devshell": {
+      "inputs": {
+        "nixpkgs": [
+          "vscode-which-key",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791918082,
+        "narHash": "sha256-oN9JrhRfHa7MUTdUq+11dHn7u0Z4WfEA4mhzBq0/zoQ=",
+        "owner": "numtide",
+        "repo": "devshell",
+        "rev": "9e29c63dde99a2d80c94b3d024c9768c01544558",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "devshell",
+        "type": "github"
+      }
+    },
     "fenix": {
       "inputs": {
         "nixpkgs": [
@@ -781,6 +802,7 @@
         "sidekick-hx": "sidekick-hx",
         "skills": "skills",
         "treefmt-nix": "treefmt-nix",
+        "vscode-which-key": "vscode-which-key",
         "yomiyasu": "yomiyasu",
         "zsh-fzf-projects": "zsh-fzf-projects",
         "zsh-ts-syntax-highlighter": "zsh-ts-syntax-highlighter"
@@ -1050,6 +1072,36 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vscode-which-key": {
+      "inputs": {
+        "blueprint": [
+          "blueprint"
+        ],
+        "devshell": "devshell",
+        "git-hooks": [
+          "git-hooks"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797501739,
+        "narHash": "sha256-ZaDAlxUyg/DdLt52E9jS/iWjtxsvYwq1Zz9TASiFQvs=",
+        "owner": "sei40kr",
+        "repo": "vscode-which-key",
+        "rev": "0f96a8c3b1f0f66c3b91c650f5feb7e9ce9af511",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sei40kr",
+        "repo": "vscode-which-key",
         "type": "github"
       }
     },

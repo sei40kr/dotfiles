@@ -98,6 +98,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    vscode-which-key = {
+      url = "github:sei40kr/vscode-which-key";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.blueprint.follows = "blueprint";
+      inputs.git-hooks.follows = "git-hooks";
+      inputs.treefmt.follows = "treefmt-nix";
+    };
+
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

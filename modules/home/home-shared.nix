@@ -58,6 +58,7 @@
     inputs.self.homeModules.terraform
     inputs.self.homeModules.tinycast
     inputs.self.homeModules.tokyo-night
+    inputs.self.homeModules.vscode
     inputs.self.homeModules.web
     inputs.self.homeModules.workmux
     inputs.self.homeModules.zathura
