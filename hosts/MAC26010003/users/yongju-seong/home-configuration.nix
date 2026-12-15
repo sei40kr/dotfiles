@@ -84,13 +84,18 @@
       name = "Iosevka Nerd Font Mono";
       size = 18;
     };
+    dpi = 72;
     ui = {
       name = "sans-serif";
       size = 16;
     };
   };
+  modules.editors.cursor.enable = true;
   modules.editors.helix.enable = true;
   modules.editors.lazyvim.enable = true;
+  modules.editors.vscode.enable = true;
+  # VSCode comes from Self Service+ on this host.
+  programs.vscode.package = null;
 
   modules.i18n.azookey.enable = true;
 
