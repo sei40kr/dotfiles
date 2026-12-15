@@ -13,6 +13,7 @@
     inputs.self.homeModules.cc
     inputs.self.homeModules.claude
     inputs.self.homeModules.codex
+    inputs.self.homeModules.cursor
     inputs.self.homeModules.docker
     inputs.self.homeModules.editor-shared
     inputs.self.homeModules.emacs

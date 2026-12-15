@@ -154,6 +154,22 @@
         "type": "github"
       }
     },
+    "cursor-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797406399,
+        "narHash": "sha256-XQUH3/ZX6ZBbgRhx6F/h7C547eqPr30eeje4vzFHINA=",
+        "owner": "cursor",
+        "repo": "plugins",
+        "rev": "ddb8f8d2a0ba1b73f23431b5f03c80a3dfc6a108",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cursor",
+        "repo": "plugins",
+        "type": "github"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -782,6 +798,7 @@
         "agenix": "agenix",
         "blueprint": "blueprint",
         "claude-history": "claude-history",
+        "cursor-plugins": "cursor-plugins",
         "fenix": "fenix",
         "git-hooks": "git-hooks",
         "helix": "helix",
