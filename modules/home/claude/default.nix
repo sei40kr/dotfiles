@@ -90,6 +90,16 @@ let
     };
   };
 
+  playSound = sound: {
+    hooks = [
+      {
+        type = "command";
+        command = "/usr/bin/afplay /System/Library/Sounds/${sound}.aiff";
+        async = true;
+      }
+    ];
+  };
+
   # Official LSP plugins per modules.dev.lang.<name>.
   lspPlugins = {
     cc = "clangd-lsp";
@@ -214,6 +224,11 @@ in
         language = "japanese";
         theme = "custom:tokyo-night";
         tui = "default";
+        # Rex plays its status sounds only for tabs out of view.
+        hooks = mkIf isDarwin {
+          Stop = [ (playSound "Glass") ];
+          PermissionRequest = [ (playSound "Ping") ];
+        };
       }
       // optionalAttrs cfg.cship.enable {
         statusLine = {
